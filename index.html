@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<script>document.documentElement.className+=" js";</script>
 <style>
 /* A dark screening room: big media, quiet type, one warm accent. Serif italics for numbers and emphasis. */
 :root{
@@ -246,6 +247,75 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 .contact .mono{margin-top:26px}
 .foot{padding-block:28px 44px; color:var(--dim); font-size:13px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between}
 
+/* intro loader: counts up, lifts away; CSS alone removes it even if scripts fail */
+.loader{display:none}
+.js .loader{display:flex; position:fixed; inset:0; z-index:60; background:var(--bg); align-items:flex-end; justify-content:space-between; padding:clamp(20px, 4vw, 44px); animation:loaderOut .8s var(--ease) 1.5s forwards}
+.loader span{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.loader b{font-family:var(--serif); font-weight:400; font-size:clamp(90px, 18vw, 240px); line-height:.8; letter-spacing:-.03em}
+@keyframes loaderOut{to{transform:translateY(-100%); visibility:hidden}}
+
+/* stage: full-screen film frame */
+.stage-wrap{padding:10px}
+.stage{position:relative; height:calc(100svh - 20px); min-height:560px; border-radius:clamp(18px, 2.2vw, 30px); overflow:hidden; background:#000; isolation:isolate}
+.stage video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.stage-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,0) 28%, rgba(0,0,0,0) 42%, rgba(0,0,0,.82))}
+.stage-top{position:absolute; top:88px; left:var(--gut); right:var(--gut); display:flex; align-items:center; justify-content:space-between; gap:16px}
+.stage .eyebrow{margin:0; background:rgba(10,10,11,.4); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.stage-count{font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:rgba(255,255,255,.7)}
+.stage-count b{font-weight:500; color:#fff}
+.stage-copy{position:absolute; left:var(--gut); right:var(--gut); bottom:clamp(26px, 4.5vw, 56px)}
+.stage h1{margin:0; max-width:11ch; font-weight:500; font-size:clamp(56px, 9.6vw, 164px); line-height:.9; letter-spacing:-.05em}
+.stage h1 span{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.02em; color:var(--accent); padding-right:.06em}
+.stage-cap{position:absolute; right:var(--gut); bottom:clamp(30px, 4.5vw, 60px); display:grid; gap:8px; justify-items:end; text-align:right}
+.stage-title{font-family:var(--serif); font-style:italic; font-size:clamp(22px, 2.4vw, 34px); line-height:1}
+.stage-cap .label{color:rgba(255,255,255,.75)}
+.stage-bar{display:block; width:170px; height:2px; background:rgba(255,255,255,.25); margin-top:6px; overflow:hidden}
+.stage-bar i{display:block; height:100%; width:0; background:#fff}
+@media (max-width:760px){
+  .stage-top{top:84px}
+  .stage-count{display:none}
+  .stage-cap{right:auto; left:var(--gut); bottom:auto; top:150px; justify-items:start; text-align:left}
+  .stage-bar{width:120px}
+}
+.hero{padding-top:clamp(48px, 7vw, 96px)}
+.intro{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr); gap:24px 56px; align-items:end}
+.intro .lede{margin:0; max-width:none; color:var(--fg); font-size:clamp(21px, 2.5vw, 36px); line-height:1.28; letter-spacing:-.025em}
+.intro .avail{margin:0; justify-self:end; text-align:right; max-width:30ch}
+@media (max-width:760px){ .intro{grid-template-columns:1fr} .intro .avail{justify-self:start; text-align:left} }
+
+/* work index */
+.windex{padding-block:clamp(56px, 8vw, 104px) 0}
+.row{display:grid; grid-template-columns:56px minmax(0,1.5fr) minmax(0,1fr) 90px; gap:16px; align-items:baseline; padding:clamp(16px, 1.9vw, 26px) 0; border-top:1px solid var(--line); text-decoration:none; transition:opacity .3s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .t{font-weight:500; font-size:clamp(26px, 3.9vw, 58px); line-height:1.04; letter-spacing:-.045em; transition:transform .5s var(--ease), color .3s}
+.row .n, .row .c, .row .d{font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
+.row .d{text-align:right}
+@media (hover:hover){
+  .rows:hover .row{opacity:.32}
+  .rows:hover .row:hover{opacity:1}
+  .row:hover .t{transform:translateX(18px)}
+}
+@media (max-width:760px){
+  .row{grid-template-columns:34px minmax(0,1fr) auto; gap:4px 10px}
+  .row .c{grid-column:2; grid-row:2}
+  .row .d{grid-column:3; grid-row:1}
+}
+.peek{position:fixed; z-index:30; left:0; top:0; pointer-events:none; opacity:0; border-radius:16px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6); transition:opacity .25s, width .25s, height .25s; width:190px; height:338px; will-change:transform}
+.peek.wide{width:340px; height:191px}
+.peek.on{opacity:1}
+.peek img{display:block; width:100%; height:100%; object-fit:cover}
+
+/* collapsed breakdowns */
+.more{margin-top:16px}
+.more summary{display:inline-flex; align-items:center; gap:10px; cursor:pointer; list-style:none; font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--fg); padding:9px 14px; border:1px solid var(--line2); border-radius:999px; transition:background .2s}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+"; font-size:14px; line-height:1}
+.more[open] summary::after{content:"–"}
+.more summary:hover{background:rgba(255,255,255,.06)}
+.more p{margin-top:12px}
+.nav a{font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+[id]{scroll-margin-top:88px}
+
 /* motion */
 .js .reveal{opacity:0; transform:translateY(30px); transition:opacity 1s var(--ease), transform 1s var(--ease)}
 .js .reveal.in{opacity:1; transform:none}
@@ -257,6 +327,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 </style>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><span>Vasu Agrawal</span><b id="load-n">0</b></div>
 <header class="bar">
   <a class="who" href="#top"><span class="dot" aria-hidden="true"></span>Vasu Agrawal</a>
   <nav class="nav" aria-label="Sections">
@@ -265,23 +336,33 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <div class="hero-grid">
-      <div>
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <video data-ambient data-stage muted playsinline preload="metadata" poster="media/stage-puma.jpg"><source src="media/stage-puma.mp4" type="video/mp4"></video>
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="stage-top">
         <div class="eyebrow"><i aria-hidden="true"></i><div class="label">AI video creator and editor · Noida, India · IST (GMT+5:30)</div></div>
+        <span class="stage-count" aria-hidden="true"><b id="stage-n">01</b> / 03</span>
+      </div>
+      <div class="stage-copy">
         <h1>Ads that look shot. <span>Aren't.</span></h1>
-        <p class="lede">I write, generate, edit and finish AI commercials end to end: reference sheets, keyframes, Seedance and Kling shots, voice, music and a 4K master. The same storytelling runs my POV page, where one reel passed 8.5 million views and 13 passed a million.</p>
         <div class="links hero-cta">
           <a class="btn primary" href="mailto:agrawalvasuforc@gmail.com?subject=AI%20video%20editor">Hire me ↗</a>
           <a class="btn" href="#ugc">Watch the ads ↓</a>
         </div>
-        <span class="mono avail">Open to full-time, part-time and freelance · happy to do a test edit</span>
       </div>
-      <div class="hero-reel" aria-hidden="true">
-        <div class="media tall ambient"><video data-ambient muted loop playsinline preload="metadata" poster="media/hero-pov.jpg"><source src="media/hero-pov.mp4" type="video/mp4"></video><span class="cap">8.5M views</span></div>
-        <div class="media tall ambient"><video data-ambient muted loop playsinline preload="metadata" poster="media/hero-ugc.jpg"><source src="media/hero-ugc.mp4" type="video/mp4"></video><span class="cap">AI UGC ad</span></div>
-        <div class="media tall ambient"><video data-ambient muted loop playsinline preload="metadata" poster="media/hero-anim.jpg"><source src="media/hero-anim.mp4" type="video/mp4"></video><span class="cap">3D animation</span></div>
+      <div class="stage-cap" aria-hidden="true">
+        <span class="stage-title" id="stage-title">Forever Faster</span>
+        <span class="label" id="stage-label">PUMA · spec commercial</span>
+        <i class="stage-bar"><i id="stage-prog"></i></i>
       </div>
+    </div>
+  </div>
+
+  <div class="wrap hero">
+    <div class="intro reveal">
+      <p class="lede">I write, generate, edit and finish AI commercials end to end: reference sheets, keyframes, Seedance and Kling shots, voice, music and a 4K master. The same storytelling runs my POV page, where one reel passed 8.5 million views and 13 passed a million.</p>
+      <span class="mono avail">Open to full-time, part-time and freelance · happy to do a test edit</span>
     </div>
     <div class="slate" role="list">
       <div role="listitem"><b>8.5M</b><span>views, top reel</span></div>
@@ -298,6 +379,24 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
     </div>
   </div>
 
+  <section class="windex" aria-label="Work index">
+    <div class="wrap">
+      <div class="idx reveal" style="margin-bottom:8px">Index</div>
+      <div class="rows reveal">
+        <a class="row" href="#ugc-unbothered" data-thumb="media/unbothered.jpg" data-shape="tall"><span class="n">01</span><span class="t">DAYBRK: Unbothered</span><span class="c">AI UGC ad</span><span class="d">20 s</span></a>
+        <a class="row" href="#ugc-affair" data-thumb="media/daybrk-drama.jpg" data-shape="tall"><span class="n">02</span><span class="t">DAYBRK: The 5 AM Affair</span><span class="c">AI drama ad</span><span class="d">17 s</span></a>
+        <a class="row" href="#film-puma" data-thumb="media/puma.jpg" data-shape="wide"><span class="n">03</span><span class="t">Forever Faster</span><span class="c">PUMA · spec commercial</span><span class="d">00:44</span></a>
+        <a class="row" href="#film-redbull" data-thumb="media/redbull.jpg" data-shape="wide"><span class="n">04</span><span class="t">Red Bull F1</span><span class="c">Red Bull · spec commercial</span><span class="d">00:47</span></a>
+        <a class="row" href="#film-nike" data-thumb="media/nike.jpg" data-shape="wide"><span class="n">05</span><span class="t">Race Your Younger Self</span><span class="c">Nike · spec commercial</span><span class="d">00:47</span></a>
+        <a class="row" href="#ad-gulp" data-thumb="media/gulp.jpg" data-shape="tall"><span class="n">06</span><span class="t">GULP: Absorbs Everything</span><span class="c">AI spec commercial</span><span class="d">16 s</span></a>
+        <a class="row" href="#anim-chonk" data-thumb="media/chonk.jpg" data-shape="tall"><span class="n">07</span><span class="t">Chonk vs. the Seagull</span><span class="c">3D animated short</span><span class="d">59 s</span></a>
+        <a class="row" href="#anim-sword" data-thumb="media/swordfight.jpg" data-shape="tall"><span class="n">08</span><span class="t">Anime sword fight</span><span class="c">Action VFX reel</span><span class="d">26 s</span></a>
+        <a class="row" href="#series-etl" data-thumb="media/tongue.jpg" data-shape="tall"><span class="n">09</span><span class="t">Explaining The Life</span><span class="c">Animated explainer series</span><span class="d">25–35 s</span></a>
+        <a class="row" href="#reels" data-thumb="media/miami-slide.jpg" data-shape="tall"><span class="n">10</span><span class="t">Viral AI reels</span><span class="c">@skyrunnerpov</span><span class="d">53M+</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="ugc">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -307,25 +406,31 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
       </div>
 
       <div class="vgrid">
-        <article class="vcard reveal">
+        <article id="ugc-unbothered" class="vcard reveal">
           <div class="media tall" data-title="DAYBRK: Unbothered"><video controls preload="metadata" playsinline poster="media/unbothered.jpg"><source src="media/unbothered.mp4" type="video/mp4"></video></div>
           <div class="vcopy">
             <div class="label">AI UGC ad · 9:16 · 20 s</div>
             <h4>DAYBRK: Unbothered</h4>
             <p>A selfie testimonial for a greens powder, filmed on a balcony while a tsunami swallows the beach behind her. She never turns around: "Honestly? Nothing gets to me anymore."</p>
-            <p>Why it works: the wave is the hook before she says a word, the product is named and in frame from the first second, and the "calm energy" claim is shown instead of said.</p>
-            <p class="mono">One continuous Seedance 2.5 take with generated voice and sound, from Seedream face, pack and first-frame stills</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p>Why it works: the wave is the hook before she says a word, the product is named and in frame from the first second, and the "calm energy" claim is shown instead of said.</p>
+              <p class="mono">One continuous Seedance 2.5 take with generated voice and sound, from Seedream face, pack and first-frame stills</p>
+            </details>
             <p class="disclaim">Spec ad for a fictional brand.</p>
           </div>
         </article>
 
-        <article class="vcard reveal">
+        <article id="ugc-affair" class="vcard reveal">
           <div class="media tall" data-title="DAYBRK: The 5 AM Affair"><video controls preload="metadata" playsinline poster="media/daybrk-drama.jpg"><source src="media/daybrk-drama.mp4" type="video/mp4"></video></div>
           <div class="vcopy">
             <div class="label">AI drama ad · 9:16 · 17 s</div>
             <h4>DAYBRK: The 5 AM Affair</h4>
             <p>A micro-drama ad for a greens powder. At dawn a wife catches her sweaty husband sneaking in: "Who is she?" He slides a tub across the kitchen island: "Her name is DAYBRK." Soap-opera tension, then the product lands as the twist.</p>
-            <p class="mono">4 shots and lip-synced dialogue in one Hailuo H3 generation, Topaz upscale, end card</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p class="mono">4 shots and lip-synced dialogue in one Hailuo H3 generation, Topaz upscale, end card</p>
+            </details>
             <p class="disclaim">Spec ad for a fictional brand.</p>
           </div>
         </article>
@@ -341,7 +446,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
         <p>Web previews play here at 720p. The 4K masters are on Google Drive; download them to watch at full resolution.</p>
       </div>
 
-      <article class="film reveal">
+      <article id="film-puma" class="film reveal">
         <div class="media wide" data-title="PUMA spec commercial, Forever Faster">
           <video id="v-puma" controls preload="metadata" playsinline poster="media/puma.jpg"><source src="media/puma.mp4" type="video/mp4"></video>
           <div class="tag" aria-hidden="true"><i></i>00:44 · 16:9</div>
@@ -351,7 +456,10 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
             <div class="label">PUMA · spec commercial</div>
             <h3>Forever Faster</h3>
             <p>A runner and a puma race across Manhattan rooftops at dusk, cut shot for shot against each other, until his final leap turns into the PUMA cat. Narration: "Every city has its predator. Tonight, it met its rival. PUMA. Forever faster."</p>
-            <p>I wrote the concept, built the reference sheets, generated six Seedance 2.5 shots with matching framing, made the leap-to-logo morph frame by frame, and cut it to one continuous score.</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p>I wrote the concept, built the reference sheets, generated six Seedance 2.5 shots with matching framing, made the leap-to-logo morph frame by frame, and cut it to one continuous score.</p>
+            </details>
             <p class="disclaim">Spec ad. Not made for, affiliated with or endorsed by PUMA.</p>
             <div class="links">
               <a class="btn primary" href="https://drive.google.com/file/d/1JF7XVmYOw2r4VwYeHNP1hoNdXts-oSSZ/view" target="_blank" rel="noopener">4K master on Drive ↗</a>
@@ -368,7 +476,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
         </div>
       </article>
 
-      <article class="film reveal">
+      <article id="film-redbull" class="film reveal">
         <div class="media wide" data-title="Red Bull spec commercial, Red Bull F1">
           <video id="v-redbull" controls preload="metadata" playsinline poster="media/redbull.jpg"><source src="media/redbull.mp4" type="video/mp4"></video>
           <div class="tag" aria-hidden="true"><i></i>00:47 · 16:9</div>
@@ -378,7 +486,10 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
             <div class="label">Red Bull · spec commercial</div>
             <h3>Red Bull F1</h3>
             <p>A driver cracks a can on the grid, the car turns into a charging bull, and the race ends as the Red Bull logo. I played the driver myself, built from a cast sheet so the face holds across eight scenes.</p>
-            <p>Eight Seedance 2.5 scenes, with retakes only for the shots that broke continuity. I isolated the spoken line from the clip audio and set the song so its drop lands on the launch.</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p>Eight Seedance 2.5 scenes, with retakes only for the shots that broke continuity. I isolated the spoken line from the clip audio and set the song so its drop lands on the launch.</p>
+            </details>
             <p class="disclaim">Spec ad. Not made for, affiliated with or endorsed by Red Bull. The concept follows Kaye Creatives' Red Bull spec; the cast, shots, edit and sound are mine.</p>
             <div class="links">
               <a class="btn primary" href="https://drive.google.com/file/d/1DllwxaVylXzAh4oIf80xec_T0ZBMLCn9/view" target="_blank" rel="noopener">4K master on Drive ↗</a>
@@ -396,7 +507,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
         </div>
       </article>
 
-      <article class="film reveal">
+      <article id="film-nike" class="film reveal">
         <div class="media wide" data-title="Nike spec commercial, Race Your Younger Self">
           <video id="v-nike" controls preload="metadata" playsinline poster="media/nike.jpg"><source src="media/nike.mp4" type="video/mp4"></video>
           <div class="tag" aria-hidden="true"><i></i>00:47 · 16:9</div>
@@ -406,7 +517,10 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
             <div class="label">Nike · spec commercial</div>
             <h3>Race Your Younger Self</h3>
             <p>A ten-year-old sprints down a Brooklyn street at dawn. His sixteen-year-old self and today's self fall in beside him, the three run the Brooklyn Bridge together, and on the Hudson he overtakes the man he'll be at 55. The running path glows into the swoosh: "Don't wait for who you'll become."</p>
-            <p>I play every age, aged from one approved face so it reads as the same person at 10, 16, today and 55. Eight generations, all usable on the first take, cut into 34 shots with a footfall rhythm across the ages.</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p>I play every age, aged from one approved face so it reads as the same person at 10, 16, today and 55. Eight generations, all usable on the first take, cut into 34 shots with a footfall rhythm across the ages.</p>
+            </details>
             <p class="disclaim">Spec ad. Not made for, affiliated with or endorsed by Nike.</p>
             <div class="links">
               <a class="btn primary" href="https://drive.google.com/file/d/1RRtlyzyJEhIC_XtjgECu4XnBzw4LXnrr/view" target="_blank" rel="noopener">1080p master on Drive ↗</a>
@@ -424,14 +538,17 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
       </article>
 
       <div class="vgrid">
-        <article class="vcard wide reveal">
+        <article id="ad-gulp" class="vcard wide reveal">
           <div class="media tall" data-title="GULP: Absorbs Everything"><video controls preload="metadata" playsinline poster="media/gulp.jpg"><source src="media/gulp.mp4" type="video/mp4"></video></div>
           <div class="vcopy">
             <div class="label">AI spec commercial · 9:16 · 16 s</div>
             <h4>GULP: Absorbs Everything</h4>
             <p>A tsunami hits Manhattan and everyone runs, except one dad. He looks back at the wave, smirks, and aims his baby's diaper at it. The water swallows the street; underwater, every bubble spirals into the diaper as it swells. Then the water is simply gone, everyone drops to the asphalt, and the diaper shrinks back to normal.</p>
-            <p>I blocked out the whole scene in Blender first, so the crowd, the wave and the diaper's growth had fixed positions and timing before any video was generated. Then I cut 10 shots with punch-ins, built a score in Runway and timed the sound against Earshot readings: a boom on the hit, a muffled mix underwater, and 0.3 s of dead silence before the gulp.</p>
-            <p class="mono">Blender previs → Seedream keyframes → Seedance shots → Topaz/lanczos blend upscale, grade and grain → Runway score + FFmpeg mix at −14 LUFS</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p>I blocked out the whole scene in Blender first, so the crowd, the wave and the diaper's growth had fixed positions and timing before any video was generated. Then I cut 10 shots with punch-ins, built a score in Runway and timed the sound against Earshot readings: a boom on the hit, a muffled mix underwater, and 0.3 s of dead silence before the gulp.</p>
+              <p class="mono">Blender previs → Seedream keyframes → Seedance shots → Topaz/lanczos blend upscale, grade and grain → Runway score + FFmpeg mix at −14 LUFS</p>
+            </details>
             <p class="disclaim">Spec ad for a fictional brand. GULP is not a real product.</p>
             <div class="links">
               <a class="btn" href="https://www.instagram.com/reel/Df72m-QCBsZ/" target="_blank" rel="noopener">Instagram ↗</a>
@@ -452,24 +569,30 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
       </div>
 
       <div class="vgrid">
-        <article class="vcard reveal">
+        <article id="anim-chonk" class="vcard reveal">
           <div class="media tall" data-title="Chonk vs. the Seagull"><video controls preload="metadata" playsinline poster="media/chonk.jpg"><source src="media/chonk.mp4" type="video/mp4"></video></div>
           <div class="vcopy">
             <div class="label">3D animated short · 9:16 · 59 s</div>
             <h4>Chonk vs. the Seagull</h4>
             <p>An original Pixar-style comedy: a chubby hamster in a red bandana guards his last sunflower seed from a smug seagull across four chained gags, from a bucket trap to an accidental flight over the beach, and wins.</p>
-            <p>Same two characters in every shot: one cast sheet, and each gag generated from the last frame of the one before so the beach, light and props carry through.</p>
-            <p class="mono">Cast sheet → 4 chained Seedance 2.0 generations with omni reference → FFmpeg cross-fades, loudness at −14 LUFS, end card</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p>Same two characters in every shot: one cast sheet, and each gag generated from the last frame of the one before so the beach, light and props carry through.</p>
+              <p class="mono">Cast sheet → 4 chained Seedance 2.0 generations with omni reference → FFmpeg cross-fades, loudness at −14 LUFS, end card</p>
+            </details>
           </div>
         </article>
 
-        <article class="vcard reveal">
+        <article id="anim-sword" class="vcard reveal">
           <div class="media tall" data-title="Anime sword fight"><video controls preload="metadata" playsinline poster="media/swordfight.jpg"><source src="media/swordfight.mp4" type="video/mp4"></video></div>
           <div class="vcopy">
             <div class="label">Action VFX reel · 9:16 · 26 s</div>
             <h4>Anime sword fight</h4>
             <p>A real-world anime duel in an open field: flying kicks, a sword clash and blue energy blasts, finished with a DetailX 1080p pass for texture.</p>
-            <p class="mono">Shot-by-shot AI rebuild with cast sheets, timed to the song</p>
+            <details class="more">
+              <summary>How it was made</summary>
+              <p class="mono">Shot-by-shot AI rebuild with cast sheets, timed to the song</p>
+            </details>
             <p class="disclaim">Recreation of FalcoPunch's anime-fight reel. The cast, AI shots and finish are mine.</p>
             <div class="links">
               <a class="btn" href="https://www.facebook.com/reel/1123323307101646" target="_blank" rel="noopener">Facebook ↗</a>
@@ -478,7 +601,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
         </article>
       </div>
 
-      <div class="series">
+      <div class="series" id="series-etl">
         <div class="series-head reveal">
           <div class="label">Animated explainer series · 9:16 · 25–35 s</div>
           <h3>Explaining The Life</h3>
@@ -630,7 +753,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 <script>
 (function(){
   var d = document;
-  d.documentElement.classList.add('js');
+  
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
   var each = function(sel, fn){ Array.prototype.forEach.call(d.querySelectorAll(sel), fn); };
@@ -669,6 +792,46 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
       });
     }
   });
+
+  // Stage: rotate short clips with their captions; vertical clips on phones.
+  var st = d.querySelector('video[data-stage]');
+  if (st) {
+    var wideSet = [
+      ['media/stage-puma', 'Forever Faster', 'PUMA · spec commercial'],
+      ['media/stage-redbull', 'Red Bull F1', 'Red Bull · spec commercial'],
+      ['media/stage-nike', 'Race Your Younger Self', 'Nike · spec commercial']];
+    var tallSet = [
+      ['media/hero-ugc', 'DAYBRK: Unbothered', 'AI UGC ad'],
+      ['media/hero-pov', 'Viral AI reels', '8.5M views'],
+      ['media/hero-anim', 'Chonk vs. the Seagull', '3D animated short']];
+    var set = (window.matchMedia && matchMedia('(max-width: 760px)').matches) ? tallSet : wideSet;
+    var si = 0, nEl = d.getElementById('stage-n'), tEl = d.getElementById('stage-title'), lEl = d.getElementById('stage-label'), pEl = d.getElementById('stage-prog');
+    var show = function(i, play){
+      si = i; var c = set[i];
+      st.poster = c[0] + '.jpg'; st.src = c[0] + '.mp4';
+      nEl.textContent = '0' + (i + 1); tEl.textContent = c[1]; lEl.textContent = c[2]; pEl.style.width = '0';
+      if (play) safePlay(st);
+    };
+    if (set !== wideSet) show(0, false);
+    st.addEventListener('ended', function(){ show((si + 1) % set.length, true); });
+    st.addEventListener('timeupdate', function(){ if (st.duration) pEl.style.width = (st.currentTime / st.duration * 100) + '%'; });
+  }
+
+  // Loader counter.
+  var ln = d.getElementById('load-n');
+  if (ln && !reduce) { var t0 = Date.now(); var tick = function(){ var k = Math.min(1, (Date.now() - t0) / 1400); ln.textContent = Math.round(k * 100); if (k < 1) setTimeout(tick, 40); }; tick(); }
+  else if (ln) { ln.textContent = '100'; }
+
+  // Index: a thumbnail follows the cursor.
+  if (canHover) {
+    var peek = d.createElement('div'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true');
+    var pimg = d.createElement('img'); pimg.alt = ''; peek.appendChild(pimg); d.body.appendChild(peek);
+    each('.row', function(r){
+      r.addEventListener('mouseenter', function(){ pimg.src = r.getAttribute('data-thumb'); peek.classList.toggle('wide', r.getAttribute('data-shape') === 'wide'); peek.classList.add('on'); });
+      r.addEventListener('mouseleave', function(){ peek.classList.remove('on'); });
+      r.addEventListener('mousemove', function(e){ peek.style.transform = 'translate(' + (e.clientX + 28) + 'px,' + (e.clientY - peek.offsetHeight / 2) + 'px)'; });
+    });
+  }
 
   // Hero loops: silent, only while on screen, never with reduced motion.
   if (!reduce && 'IntersectionObserver' in window) {
