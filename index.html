@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
 <meta name="description" content="Vasu Agrawal: AI commercials, viral POV reels and animated explainers. PUMA, Red Bull and Nike spec ads, 53M+ views on @skyrunnerpov.">
 <meta property="og:title" content="Vasu Agrawal: AI ads and reels">
 <meta property="og:description" content="AI video editor: AI UGC, drama and spec ads (Red Bull, PUMA, Nike), 3D animation, and viral AI POV reels with 53M+ views (8.5M top).">
@@ -13,226 +14,342 @@
 <title>Vasu Agrawal · AI ads and reels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-/* Layout: an edit bay. Each work is a "clip" with a slate of real metadata (runtime, aspect, master size, tools). Dark-first, one accent = the REC light. */
+/* A dark screening room: big media, quiet type, one warm accent. Serif italics for numbers and emphasis. */
 :root{
-  --bg:#0d0e11; --panel:#16181d; --line:#2a2d35; --fg:#eceae6; --muted:#9b9ca3; --rec:#ff4b3e; --rec-ink:#0d0e11;
-  --display:"Big Shoulders Display", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --body:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --wrap:1180px;
+  --bg:#09090b; --s1:#111114; --s2:#18181c;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+  --fg:#f5f3ee; --muted:#a3a3ab; --dim:#74747d; --accent:#ff5a3c; --ok:#4ade80;
+  --sans:"Geist", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --mono:"Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --wrap:1240px; --gut:clamp(16px, 4vw, 40px); --r:22px;
+  --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:dark;
 }
-@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){ --bg:#f1f2f4; --panel:#ffffff; --line:#d8dae0; --fg:#121318; --muted:#5b5e68; --rec:#d6302a; --rec-ink:#ffffff; color-scheme:light } }
-:root[data-theme="light"]{ --bg:#f1f2f4; --panel:#ffffff; --line:#d8dae0; --fg:#121318; --muted:#5b5e68; --rec:#d6302a; --rec-ink:#ffffff; color-scheme:light }
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
-body{background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased}
-body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+html, body{overflow-x:clip}
+body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+/* film grain */
+body::after{content:""; position:fixed; inset:0; z-index:50; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
-a:focus-visible, button:focus-visible, video:focus-visible{outline:2px solid var(--rec); outline-offset:3px}
-.wrap{max-width:var(--wrap); margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
-.mono{font-family:var(--mono); font-size:12.5px; letter-spacing:.02em; font-variant-numeric:tabular-nums}
-.label{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+p{margin:0}
+a:focus-visible, button:focus-visible, video:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+::selection{background:var(--accent); color:#0a0a0b}
+.wrap{max-width:calc(var(--wrap) + 2 * var(--gut)); margin:0 auto; padding-left:max(var(--gut), env(safe-area-inset-left,0px)); padding-right:max(var(--gut), env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono); font-size:12.5px; letter-spacing:.01em; color:var(--dim); line-height:1.6}
+.mono a{color:var(--muted)}
+.label{font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
 
-/* top bar */
-.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:9; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px}
-.who{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:20px; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; white-space:nowrap}
-.dot{width:10px; height:10px; border-radius:50%; background:var(--rec); box-shadow:0 0 0 4px color-mix(in srgb, var(--rec) 22%, transparent); flex:none}
-@media (prefers-reduced-motion: no-preference){ .dot{animation:blink 1.6s steps(2,end) infinite} }
-@keyframes blink{50%{opacity:.35}}
-.nav{display:flex; gap:18px; flex-wrap:wrap; justify-content:flex-end}
-.nav a{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; color:var(--muted)}
-.nav a:hover{color:var(--fg)}
-@media (max-width:640px){ .nav{display:none} }
+/* nav: floating pill */
+.bar{position:fixed; z-index:40; top:max(14px, env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); width:min(calc(100% - 24px), 1040px);
+  display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 8px 8px 20px;
+  background:rgba(17,17,20,.66); -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.who{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15.5px; letter-spacing:-.01em; text-decoration:none; white-space:nowrap}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,90,60,.18); flex:none}
+.nav{display:flex; align-items:center; gap:4px}
+.nav a{font-size:14px; color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:999px; transition:color .2s, background .2s}
+.nav a:hover{color:var(--fg); background:rgba(255,255,255,.06)}
+.nav a.hire{color:#0a0a0b; background:var(--fg); font-weight:500; padding:9px 18px; margin-left:6px}
+.nav a.hire:hover{background:#fff}
+@media (max-width:860px){ .nav a:not(.hire){display:none} }
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 22px; border-radius:999px; border:1px solid var(--line2); background:rgba(255,255,255,.03);
+  font-family:var(--sans); font-size:14.5px; font-weight:500; color:var(--fg); text-decoration:none; cursor:pointer; transition:transform .25s var(--ease), background .25s, border-color .25s}
+.btn:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.4); background:rgba(255,255,255,.07)}
+.btn.primary{background:var(--fg); border-color:var(--fg); color:#0a0a0b}
+.btn.primary:hover{background:#fff}
+.links{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
 
 /* hero */
-.hero{padding-block:56px 40px; display:grid; gap:22px}
-.hero h1{font-family:var(--display); font-weight:900; text-transform:uppercase; line-height:.86; letter-spacing:.005em; font-size:clamp(64px, 13vw, 176px); margin:0; text-wrap:balance}
-.hero h1 span{color:var(--rec)}
-.hero p.lede{max-width:60ch; font-size:clamp(17px, 2.1vw, 21px); margin:0; color:var(--fg)}
-.slate{display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--line); border-radius:4px; overflow:hidden; width:fit-content; max-width:100%}
-.slate div{padding:10px 16px; border-right:1px solid var(--line); display:grid; gap:2px; min-width:0}
-.slate div:last-child{border-right:0}
-.slate b{font-family:var(--display); font-weight:800; font-size:28px; line-height:1; letter-spacing:.02em}
-.slate span{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-@media (max-width:640px){ .slate div{flex:1 1 45%; border-bottom:1px solid var(--line)} }
+.hero{position:relative; padding-top:clamp(120px, 15vw, 170px); padding-bottom:clamp(48px, 7vw, 88px)}
+.hero::before{content:""; position:absolute; z-index:-1; inset:-10% -20% auto auto; width:min(900px, 90vw); aspect-ratio:1; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,90,60,.17), rgba(255,90,60,.05) 55%, transparent)}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(28px, 5vw, 72px); align-items:center}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; padding:7px 14px 7px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.03); margin-bottom:28px}
+.eyebrow i{width:7px; height:7px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(74,222,128,.16); flex:none}
+.eyebrow .label{color:var(--muted); letter-spacing:.08em; font-size:11px}
+.hero h1{margin:0; font-weight:500; font-size:clamp(52px, 7.6vw, 112px); line-height:.94; letter-spacing:-.045em; text-wrap:balance}
+.hero h1 span{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.02em; color:var(--accent); padding-right:.06em}
+.lede{margin-top:28px; max-width:54ch; font-size:clamp(16.5px, 1.5vw, 19px); line-height:1.6; color:var(--muted)}
+.hero-cta{margin-top:32px; align-items:center}
+.avail{display:block; margin-top:18px}
+.hero-reel{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(8px, 1.2vw, 16px); align-items:center}
+.hero-reel .media{border-radius:clamp(14px, 1.8vw, 24px); box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.hero-reel .media:nth-child(1){transform:translateY(8%)}
+.hero-reel .media:nth-child(2){transform:translateY(-6%)}
+.hero-reel .media:nth-child(3){transform:translateY(10%)}
+.hero-reel .cap{position:absolute; z-index:2; left:10px; right:10px; bottom:10px; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:#fff;
+  padding:7px 10px; border-radius:999px; background:rgba(10,10,11,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.14); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-reel{max-width:560px; margin-top:8px; padding-block:16px 28px}
+}
+@media (max-width:520px){ .hero-reel .cap{font-size:9px; padding:5px 6px; left:6px; right:6px; bottom:6px; letter-spacing:.04em} }
+
+/* numbers band */
+.slate{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin-top:clamp(56px, 8vw, 104px); border-top:1px solid var(--line)}
+.slate div{padding:26px 20px 0 0; display:grid; gap:8px; align-content:start; min-width:0}
+.slate div + div{padding-left:24px; border-left:1px solid var(--line)}
+.slate b{font-family:var(--serif); font-weight:400; font-size:clamp(38px, 4.8vw, 72px); line-height:.95; letter-spacing:-.02em}
+.slate span{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim)}
+@media (max-width:760px){
+  .slate{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .slate div{padding:20px 12px 20px 0}
+  .slate div + div{padding-left:0; border-left:0}
+  .slate div:nth-child(even){padding-left:18px; border-left:1px solid var(--line)}
+  .slate div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* ticker */
+.ticker{overflow:hidden; border-block:1px solid var(--line); padding-block:18px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)}
+.ticker-track{display:flex; gap:44px; width:max-content; animation:tick 46s linear infinite}
+.ticker span{font-family:var(--serif); font-style:italic; font-size:clamp(22px, 2.6vw, 32px); color:var(--muted); white-space:nowrap; display:flex; align-items:center; gap:44px}
+.ticker span::after{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
 
 /* sections */
-section{padding-block:44px; border-top:1px solid var(--line)}
-.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:26px}
-.sec-head h2{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:clamp(36px, 5.4vw, 60px); line-height:.95; margin:0; letter-spacing:.01em}
-.sec-head p{margin:0; color:var(--muted); max-width:52ch}
+section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
+.sec-head{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr); gap:20px 48px; align-items:end; margin-bottom:clamp(32px, 5vw, 60px)}
+.idx{grid-column:1 / -1; display:flex; align-items:center; gap:14px; font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.14em; color:var(--dim)}
+.idx::after{content:""; flex:1; height:1px; background:var(--line)}
+.sec-head h2{margin:0; font-weight:500; font-size:clamp(40px, 5.6vw, 76px); line-height:.98; letter-spacing:-.045em; text-wrap:balance}
+.sec-head p{color:var(--muted); font-size:clamp(15.5px, 1.3vw, 17.5px); max-width:46ch; justify-self:end; padding-bottom:6px}
+.sec-head.sm{grid-template-columns:1fr; margin-bottom:24px}
+.sec-head.sm h2{font-size:clamp(30px, 3.4vw, 44px); letter-spacing:-.035em}
+@media (min-width:1100px){ .sec-head:not(.sm) h2{white-space:nowrap} }
+@media (max-width:760px){ .sec-head{grid-template-columns:1fr} .sec-head p{justify-self:start} }
 
-/* clip: feature commercials */
-.clip{display:grid; gap:18px; margin-bottom:46px}
-.screen{position:relative; background:#000; border-radius:4px; overflow:hidden; aspect-ratio:16/9; max-width:100%}
-.screen video{display:block; width:100%; height:100%; object-fit:contain; background:#000}
-.tc{position:absolute; top:12px; left:12px; display:flex; gap:8px; align-items:center; pointer-events:none; font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:rgba(0,0,0,.55); padding:5px 9px; border-radius:3px}
-.tc i{width:7px; height:7px; border-radius:50%; background:#ff4b3e; display:block}
-.clip-info{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:28px; align-items:start}
-@media (max-width:820px){ .clip-info{grid-template-columns:1fr; gap:18px} }
-.clip h3{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:clamp(30px, 4vw, 44px); line-height:.95; margin:0 0 10px; letter-spacing:.015em}
-.clip h3 small{display:block; font-family:var(--mono); font-weight:400; font-size:12px; letter-spacing:.14em; color:var(--muted); margin-bottom:8px}
-.clip p{margin:0 0 10px; max-width:62ch}
-.disclaim{font-size:13.5px; color:var(--muted); border-left:2px solid var(--rec); padding-left:10px; margin-top:12px}
-.meta{display:grid; grid-template-columns:auto minmax(0,1fr); gap:7px 16px; margin:0; padding:14px 16px; background:var(--panel); border:1px solid var(--line); border-radius:4px}
-.meta dt{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-top:2px}
-.meta dd{margin:0; font-size:14.5px; min-width:0}
-.links{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
-.btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; padding:10px 14px; border:1px solid var(--line); border-radius:3px; background:transparent; color:var(--fg); cursor:pointer}
-.btn:hover{border-color:var(--fg)}
-.btn.primary{background:var(--rec); border-color:var(--rec); color:var(--rec-ink)}
-.btn.primary:hover{filter:brightness(1.08)}
-.hero-cta{align-items:center; margin-top:4px}
-.hero-cta .avail{font-size:12px; letter-spacing:.06em; color:var(--muted)}
-.nav a.hire{color:var(--rec)}
+/* media frame */
+.media{position:relative; overflow:hidden; border-radius:var(--r); background:#000; isolation:isolate}
+.media::after{content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09); pointer-events:none}
+.media video{display:block; width:100%; height:100%; object-fit:cover; background:#000}
+.media.wide{aspect-ratio:16/9}
+.media.tall{aspect-ratio:9/16}
+.tag{position:absolute; z-index:2; top:16px; left:16px; display:flex; align-items:center; gap:8px; pointer-events:none; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#fff;
+  padding:7px 12px; border-radius:999px; background:rgba(10,10,11,.5); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.14)}
+.tag i{width:6px; height:6px; border-radius:50%; background:var(--accent); display:block}
+.play{position:absolute; inset:0; z-index:1; display:none; place-items:center; padding:0; border:0; cursor:pointer; color:#fff; background:linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.5)); transition:background .3s}
+.js .play{display:grid}
+.play i{width:76px; height:76px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.34); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transition:transform .35s var(--ease), background .3s, opacity .3s}
+.play i::before{content:""; border-left:17px solid #fff; border-block:11px solid transparent; margin-left:5px}
+.media.sm .play i{width:50px; height:50px}
+.media.sm .play i::before{border-left-width:12px; border-block-width:8px; margin-left:3px}
+.media:hover .play i{transform:scale(1.1); background:rgba(255,255,255,.26)}
+@media (max-width:620px){ .play i{width:58px; height:58px} .play i::before{border-left-width:14px; border-block-width:9px; margin-left:4px} .tag{top:12px; left:12px; font-size:10px; padding:6px 10px} }
+.media.is-preview .play i{opacity:0}
+.media.is-active .play, .media.is-active .tag, .media.is-active .count{display:none}
+
+/* films: 16:9 commercials */
+.film{margin-bottom:clamp(64px, 9vw, 120px)}
+.film .media{border-radius:clamp(16px, 2.2vw, 28px); box-shadow:0 40px 120px rgba(0,0,0,.5)}
+.film-info{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(24px, 5vw, 72px); align-items:start; margin-top:clamp(22px, 3vw, 36px)}
+@media (max-width:860px){ .film-info{grid-template-columns:1fr} }
+.film h3{margin:10px 0 16px; font-weight:500; font-size:clamp(32px, 4.2vw, 56px); line-height:1; letter-spacing:-.04em}
+.film p{color:var(--muted); max-width:60ch}
+.film p + p{margin-top:12px}
+.disclaim{font-size:13px; line-height:1.5; color:var(--dim) !important; border-left:1px solid var(--accent); padding-left:12px; margin-top:18px !important}
+.spec{margin:6px 0 0; display:grid; grid-template-columns:auto minmax(0,1fr)}
+.spec dt, .spec dd{padding:13px 0; border-top:1px solid var(--line); margin:0}
+.spec dt{font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); padding-right:24px; padding-top:16px}
+.spec dd{font-size:14.5px; color:var(--fg); min-width:0}
+.spec dt:last-of-type, .spec dd:last-of-type{border-bottom:1px solid var(--line)}
 
 /* vertical pieces */
-.pair{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px}
-@media (max-width:760px){ .pair{grid-template-columns:1fr} }
-.vpiece{display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:18px; align-items:start}
-@media (max-width:600px){ .vpiece{grid-template-columns:1fr; gap:14px} .vpiece .vscreen{width:100%; max-width:280px} }
-.vscreen{aspect-ratio:9/16; background:#000; border-radius:4px; overflow:hidden; max-width:100%}
-.vscreen video{display:block; width:100%; height:100%; object-fit:cover}
-.vpiece h4{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:28px; line-height:.95; margin:0 0 8px; letter-spacing:.02em}
-.vpiece p{margin:0 0 8px; font-size:15px}
+.vgrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px}
+.vgrid + .vgrid{margin-top:20px}
+.vcard{display:grid; grid-template-columns:minmax(0, 42%) minmax(0,1fr); gap:clamp(18px, 2.4vw, 30px); align-items:center; padding:14px;
+  background:linear-gradient(180deg, var(--s1), rgba(17,17,20,.35)); border:1px solid var(--line); border-radius:30px; transition:border-color .3s, transform .5s var(--ease)}
+.vcard:hover{border-color:var(--line2)}
+.vcard .media{border-radius:18px}
+.vcopy{padding:10px 14px 10px 0; min-width:0}
+.vcard h4{margin:10px 0 12px; font-weight:500; font-size:clamp(24px, 2.4vw, 32px); line-height:1.05; letter-spacing:-.035em}
+.vcard p{font-size:15px; color:var(--muted)}
+.vcard p + p{margin-top:10px}
+.vcard .mono{font-size:12px; color:var(--dim)}
+.vcard .links{margin-top:16px}
+.vcard .btn{min-height:40px; padding:0 16px; font-size:13.5px}
+.vcard.wide{grid-column:1 / -1; grid-template-columns:minmax(0, 300px) minmax(0,1fr)}
+.vcard.wide .vcopy{max-width:72ch; padding-right:clamp(14px, 3vw, 40px)}
+@media (max-width:1040px){ .vgrid{grid-template-columns:1fr} .vcard{grid-template-columns:minmax(0, 240px) minmax(0,1fr)} }
+@media (max-width:620px){
+  .vcard, .vcard.wide{grid-template-columns:1fr; padding:12px; border-radius:26px}
+  .vcard .media{width:100%}
+  .vcopy{padding:6px 8px 12px}
+}
 
-/* reels strip */
+/* reels */
 .reels{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:14px}
-@media (max-width:1000px){ .reels{grid-template-columns:repeat(3, minmax(0,1fr))} }
-@media (max-width:620px){ .reels{grid-template-columns:repeat(2, minmax(0,1fr))} }
-.reel{display:grid; gap:8px; min-width:0}
-.reel .views{font-family:var(--display); font-weight:800; font-size:30px; line-height:1; letter-spacing:.02em}
-.reel .views em{font-style:normal; font-family:var(--mono); font-weight:400; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-left:4px}
-.reel p{margin:0; font-size:14px; color:var(--muted)}
-.reel a{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--fg)}
-.asof{margin-top:16px}
+.reels.four{grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px}
+.reel{display:grid; gap:12px; align-content:start; min-width:0}
+.reel .media{border-radius:18px; transition:transform .5s var(--ease)}
+.reel:hover .media{transform:translateY(-6px)}
+.count{position:absolute; z-index:2; left:14px; bottom:12px; pointer-events:none; font-family:var(--serif); font-size:clamp(34px, 3.2vw, 46px); line-height:1; letter-spacing:-.01em; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.count em{font-family:var(--mono); font-style:normal; font-weight:500; font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-left:6px; opacity:.85}
+.reel p{font-size:14px; line-height:1.5; color:var(--muted)}
+.reel a{font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--fg); text-decoration:none; opacity:.8}
+.reel a:hover{opacity:1; color:var(--accent)}
+.asof{margin-top:28px}
+@media (max-width:1100px){
+  .reels, .reels.four{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    margin-inline:calc(-1 * var(--gut)); padding-inline:var(--gut); scroll-padding-inline:var(--gut); padding-block:8px 4px}
+  .reels::-webkit-scrollbar{display:none}
+  .reel{flex:0 0 clamp(190px, 42vw, 250px); scroll-snap-align:start}
+}
 
-/* explainer series */
-.vpiece.solo{max-width:620px}
-.pair + .vpiece.solo{margin-top:28px}
-.vpiece.solo + .vpiece.solo{margin-top:28px}
-.series{margin-top:44px; padding-top:28px; border-top:1px solid var(--line)}
-.series-head{max-width:720px; margin-bottom:20px}
-.series-head h3{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:34px; line-height:.95; margin:6px 0 10px; letter-spacing:.02em}
-.series-head p{margin:0; font-size:15px}
-.reels.four{grid-template-columns:repeat(4, minmax(0,1fr))}
-@media (max-width:820px){ .reels.four{grid-template-columns:repeat(2, minmax(0,1fr))} }
+/* series */
+.series{margin-top:clamp(56px, 8vw, 96px); padding-top:clamp(32px, 4vw, 48px); border-top:1px solid var(--line)}
+.series-head{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px 48px; align-items:end; margin-bottom:32px}
+.series-head .label{grid-column:1 / -1}
+.series-head h3{margin:0; font-weight:500; font-size:clamp(30px, 3.6vw, 48px); line-height:1; letter-spacing:-.04em}
+.series-head p{font-size:15.5px; color:var(--muted)}
+@media (max-width:760px){ .series-head{grid-template-columns:1fr} }
 
 /* pages */
-.pages{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px}
+.pages{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px}
 @media (max-width:900px){ .pages{grid-template-columns:1fr} }
-.page{border:1px solid var(--line); border-radius:4px; padding:20px; display:grid; gap:12px; align-content:start; background:var(--panel)}
-.page .handle{font-family:var(--display); font-weight:800; font-size:30px; line-height:1; letter-spacing:.02em; text-decoration:none; word-break:break-word}
-.page .handle:hover{color:var(--rec)}
-.page p{margin:0; font-size:15px}
-.stats{display:flex; flex-wrap:wrap; gap:6px 18px}
-.stats span{font-family:var(--mono); font-size:12.5px; color:var(--muted)}
-.stats b{color:var(--fg); font-weight:500}
-.page .sample{display:grid; grid-template-columns:96px minmax(0,1fr); gap:12px; align-items:center}
-.page .sample .vscreen{border-radius:3px}
-.page .sample p{font-size:13.5px; color:var(--muted)}
+.page{display:grid; gap:18px; align-content:start; padding:clamp(22px, 3vw, 36px); border:1px solid var(--line); border-radius:30px; background:linear-gradient(180deg, var(--s1), rgba(17,17,20,.35)); transition:border-color .3s}
+.page:hover{border-color:var(--line2)}
+.handle{font-weight:500; font-size:clamp(28px, 3.4vw, 46px); line-height:1.05; letter-spacing:-.04em; text-decoration:none; word-break:break-word; transition:color .2s}
+.handle:hover{color:var(--accent)}
+.page p{font-size:15.5px; color:var(--muted)}
+.stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; padding-block:18px; border-block:1px solid var(--line)}
+.stats span{display:grid; gap:6px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); min-width:0}
+.stats b{font-family:var(--serif); font-weight:400; font-size:clamp(30px, 3.4vw, 44px); line-height:1; letter-spacing:-.01em; text-transform:none; color:var(--fg)}
 
-/* process + tools */
-.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px}
-@media (max-width:820px){ .split{grid-template-columns:1fr} }
-.steps{list-style:none; margin:0; padding:0; display:grid; gap:0; counter-reset:s}
-.steps li{display:grid; grid-template-columns:44px minmax(0,1fr); gap:12px; padding:12px 0; border-bottom:1px solid var(--line); counter-increment:s}
-.steps li::before{content:counter(s, decimal-leading-zero); font-family:var(--mono); font-size:12px; color:var(--rec); padding-top:3px}
-.steps b{font-weight:600}
-.tools{display:grid; gap:16px}
-.tools div{display:grid; gap:6px}
-.chips{display:flex; flex-wrap:wrap; gap:6px}
-.chips span{font-size:13.5px; padding:4px 10px; border:1px solid var(--line); border-radius:3px}
+/* process + toolkit */
+.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(40px, 7vw, 96px)}
+@media (max-width:860px){ .split{grid-template-columns:1fr} }
+.steps{list-style:none; margin:0; padding:0; counter-reset:s}
+.steps li{display:grid; grid-template-columns:54px minmax(0,1fr); gap:10px; padding:18px 0; border-top:1px solid var(--line); counter-increment:s; color:var(--muted)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s, decimal-leading-zero); font-family:var(--serif); font-style:italic; font-size:26px; line-height:1; color:var(--accent)}
+.steps b{font-weight:500; color:var(--fg)}
+.tools{display:grid; gap:22px; align-content:start}
+.tools > div:not(.sec-head){display:grid; gap:10px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chips span{font-size:13.5px; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.03)}
 
 /* contact */
-.contact h2{font-family:var(--display); font-weight:900; text-transform:uppercase; font-size:clamp(44px, 8vw, 96px); line-height:.9; margin:0 0 18px; text-wrap:balance}
-.mail{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-.mail code{font-family:var(--mono); font-size:clamp(15px, 2.4vw, 20px); padding:10px 14px; border:1px solid var(--line); border-radius:3px; user-select:all; background:var(--panel); word-break:break-all}
-.foot{padding-block:28px 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between}
-</style>
+.contact{text-align:center; position:relative; padding-bottom:clamp(64px, 8vw, 110px)}
+.contact::before{content:""; position:absolute; z-index:-1; left:50%; bottom:-10%; width:min(1000px, 120vw); aspect-ratio:2/1; transform:translateX(-50%); pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,90,60,.16), transparent)}
+.contact h2{margin:22px auto 40px; font-weight:500; font-size:clamp(54px, 10.5vw, 164px); line-height:.9; letter-spacing:-.055em; text-wrap:balance}
+.contact h2 span{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.025em; color:var(--accent)}
+.mail{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center}
+.mail code{font-family:var(--mono); font-size:clamp(14px, 2vw, 17px); min-height:46px; display:inline-flex; align-items:center; padding:0 20px; border:1px solid var(--line2); border-radius:999px; user-select:all; background:var(--s1); word-break:break-all}
+.contact .mono{margin-top:26px}
+.foot{padding-block:28px 44px; color:var(--dim); font-size:13px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between}
 
+/* motion */
+.js .reveal{opacity:0; transform:translateY(30px); transition:opacity 1s var(--ease), transform 1s var(--ease)}
+.js .reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important; transition:none !important}
+  .js .reveal{opacity:1; transform:none}
+}
+</style>
 </head>
 <body>
 <header class="bar">
-  <div class="wrap">
-    <a class="who" href="#top"><span class="dot" aria-hidden="true"></span>Vasu Agrawal</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#ugc">DR ads</a><a href="#ads">Commercials</a><a href="#animation">Animation</a><a href="#reels">Viral reels</a><a href="#pages">Pages</a><a href="#process">Process</a><a href="#contact" class="hire">Hire me</a>
-    </nav>
-  </div>
+  <a class="who" href="#top"><span class="dot" aria-hidden="true"></span>Vasu Agrawal</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#ugc">DR ads</a><a href="#ads">Commercials</a><a href="#animation">Animation</a><a href="#reels">Viral reels</a><a href="#pages">Pages</a><a href="#process">Process</a><a href="#contact" class="hire">Hire me</a>
+  </nav>
 </header>
 
 <main id="top">
   <div class="wrap hero">
-    <div class="label">AI video creator and editor · Noida, India · IST (GMT+5:30)</div>
-    <h1>Ads that look<br>shot. <span>Aren't.</span></h1>
-    <p class="lede">I write, generate, edit and finish AI commercials end to end: reference sheets, keyframes, Seedance and Kling shots, voice, music and a 4K master. The same storytelling runs my POV page, where one reel passed 8.5 million views and 13 passed a million.</p>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><i aria-hidden="true"></i><div class="label">AI video creator and editor · Noida, India · IST (GMT+5:30)</div></div>
+        <h1>Ads that look shot. <span>Aren't.</span></h1>
+        <p class="lede">I write, generate, edit and finish AI commercials end to end: reference sheets, keyframes, Seedance and Kling shots, voice, music and a 4K master. The same storytelling runs my POV page, where one reel passed 8.5 million views and 13 passed a million.</p>
+        <div class="links hero-cta">
+          <a class="btn primary" href="mailto:agrawalvasuforc@gmail.com?subject=AI%20video%20editor">Hire me ↗</a>
+          <a class="btn" href="#ugc">Watch the ads ↓</a>
+        </div>
+        <span class="mono avail">Open to full-time, part-time and freelance · happy to do a test edit</span>
+      </div>
+      <div class="hero-reel" aria-hidden="true">
+        <div class="media tall ambient"><video data-ambient muted loop playsinline preload="metadata" poster="media/hero-pov.jpg"><source src="media/hero-pov.mp4" type="video/mp4"></video><span class="cap">8.5M views</span></div>
+        <div class="media tall ambient"><video data-ambient muted loop playsinline preload="metadata" poster="media/hero-ugc.jpg"><source src="media/hero-ugc.mp4" type="video/mp4"></video><span class="cap">AI UGC ad</span></div>
+        <div class="media tall ambient"><video data-ambient muted loop playsinline preload="metadata" poster="media/hero-anim.jpg"><source src="media/hero-anim.mp4" type="video/mp4"></video><span class="cap">3D animation</span></div>
+      </div>
+    </div>
     <div class="slate" role="list">
       <div role="listitem"><b>8.5M</b><span>views, top reel</span></div>
       <div role="listitem"><b>53M+</b><span>views on SkyRunner reels</span></div>
       <div role="listitem"><b>54K</b><span>followers, @skyrunnerpov</span></div>
       <div role="listitem"><b>4096×2304</b><span>ad masters</span></div>
     </div>
-    <div class="links hero-cta">
-      <a class="btn primary" href="mailto:agrawalvasuforc@gmail.com?subject=AI%20video%20editor">Hire me ↗</a>
-      <a class="btn" href="#ugc">Watch the ads ↓</a>
-      <span class="mono avail">Open to full-time, part-time and freelance · happy to do a test edit</span>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>AI UGC ads</span><span>Drama ads</span><span>Brand commercials</span><span>Product films</span><span>3D animation</span><span>POV stories</span><span>Character reels</span><span>Explainers</span>
+      <span>AI UGC ads</span><span>Drama ads</span><span>Brand commercials</span><span>Product films</span><span>3D animation</span><span>POV stories</span><span>Character reels</span><span>Explainers</span>
     </div>
   </div>
 
   <section id="ugc">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
+        <span class="idx">01</span>
         <h2>Direct-response ads</h2>
         <p>AI UGC and drama ads for DTC brands: phone-native, hook in the first second, product in frame early.</p>
       </div>
 
-      <article class="vpiece solo">
-        <div class="vscreen"><video controls preload="metadata" playsinline poster="media/unbothered.jpg"><source src="media/unbothered.mp4" type="video/mp4"></video></div>
-        <div>
-          <div class="label">AI UGC ad · 9:16 · 20 s</div>
-          <h4>DAYBRK: Unbothered</h4>
-          <p>A selfie testimonial for a greens powder, filmed on a balcony while a tsunami swallows the beach behind her. She never turns around: "Honestly? Nothing gets to me anymore."</p>
-          <p>Why it works: the wave is the hook before she says a word, the product is named and in frame from the first second, and the "calm energy" claim is shown instead of said.</p>
-          <p class="mono" style="color:var(--muted)">One continuous Seedance 2.5 take with generated voice and sound, from Seedream face, pack and first-frame stills</p>
-          <p class="disclaim">Spec ad for a fictional brand.</p>
-        </div>
-      </article>
+      <div class="vgrid">
+        <article class="vcard reveal">
+          <div class="media tall" data-title="DAYBRK: Unbothered"><video controls preload="metadata" playsinline poster="media/unbothered.jpg"><source src="media/unbothered.mp4" type="video/mp4"></video></div>
+          <div class="vcopy">
+            <div class="label">AI UGC ad · 9:16 · 20 s</div>
+            <h4>DAYBRK: Unbothered</h4>
+            <p>A selfie testimonial for a greens powder, filmed on a balcony while a tsunami swallows the beach behind her. She never turns around: "Honestly? Nothing gets to me anymore."</p>
+            <p>Why it works: the wave is the hook before she says a word, the product is named and in frame from the first second, and the "calm energy" claim is shown instead of said.</p>
+            <p class="mono">One continuous Seedance 2.5 take with generated voice and sound, from Seedream face, pack and first-frame stills</p>
+            <p class="disclaim">Spec ad for a fictional brand.</p>
+          </div>
+        </article>
 
-      <article class="vpiece solo">
-        <div class="vscreen"><video controls preload="metadata" playsinline poster="media/daybrk-drama.jpg"><source src="media/daybrk-drama.mp4" type="video/mp4"></video></div>
-        <div>
-          <div class="label">AI drama ad · 9:16 · 17 s</div>
-          <h4>DAYBRK: The 5 AM Affair</h4>
-          <p>A micro-drama ad for a greens powder. At dawn a wife catches her sweaty husband sneaking in: "Who is she?" He slides a tub across the kitchen island: "Her name is DAYBRK." Soap-opera tension, then the product lands as the twist.</p>
-          <p class="mono" style="color:var(--muted)">4 shots and lip-synced dialogue in one Hailuo H3 generation, Topaz upscale, end card</p>
-          <p class="disclaim">Spec ad for a fictional brand.</p>
-        </div>
-      </article>
+        <article class="vcard reveal">
+          <div class="media tall" data-title="DAYBRK: The 5 AM Affair"><video controls preload="metadata" playsinline poster="media/daybrk-drama.jpg"><source src="media/daybrk-drama.mp4" type="video/mp4"></video></div>
+          <div class="vcopy">
+            <div class="label">AI drama ad · 9:16 · 17 s</div>
+            <h4>DAYBRK: The 5 AM Affair</h4>
+            <p>A micro-drama ad for a greens powder. At dawn a wife catches her sweaty husband sneaking in: "Who is she?" He slides a tub across the kitchen island: "Her name is DAYBRK." Soap-opera tension, then the product lands as the twist.</p>
+            <p class="mono">4 shots and lip-synced dialogue in one Hailuo H3 generation, Topaz upscale, end card</p>
+            <p class="disclaim">Spec ad for a fictional brand.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="ads">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
+        <span class="idx">02</span>
         <h2>Commercials</h2>
         <p>Web previews play here at 720p. The 4K masters are on Google Drive; download them to watch at full resolution.</p>
       </div>
 
-      <article class="clip">
-        <div class="screen">
+      <article class="film reveal">
+        <div class="media wide" data-title="PUMA spec commercial, Forever Faster">
           <video id="v-puma" controls preload="metadata" playsinline poster="media/puma.jpg"><source src="media/puma.mp4" type="video/mp4"></video>
-          <div class="tc" aria-hidden="true"><i></i>00:44 · 16:9</div>
+          <div class="tag" aria-hidden="true"><i></i>00:44 · 16:9</div>
         </div>
-        <div class="clip-info">
+        <div class="film-info">
           <div>
-            <h3><small>PUMA · spec commercial</small>Forever Faster</h3>
+            <div class="label">PUMA · spec commercial</div>
+            <h3>Forever Faster</h3>
             <p>A runner and a puma race across Manhattan rooftops at dusk, cut shot for shot against each other, until his final leap turns into the PUMA cat. Narration: "Every city has its predator. Tonight, it met its rival. PUMA. Forever faster."</p>
             <p>I wrote the concept, built the reference sheets, generated six Seedance 2.5 shots with matching framing, made the leap-to-logo morph frame by frame, and cut it to one continuous score.</p>
             <p class="disclaim">Spec ad. Not made for, affiliated with or endorsed by PUMA.</p>
@@ -240,7 +357,7 @@ section{padding-block:44px; border-top:1px solid var(--line)}
               <a class="btn primary" href="https://drive.google.com/file/d/1JF7XVmYOw2r4VwYeHNP1hoNdXts-oSSZ/view" target="_blank" rel="noopener">4K master on Drive ↗</a>
             </div>
           </div>
-          <dl class="meta">
+          <dl class="spec">
             <dt>Runtime</dt><dd>43.9 s</dd>
             <dt>Master</dt><dd>4096×2304, H.264</dd>
             <dt>Shots</dt><dd>32 cuts from 7 generations</dd>
@@ -251,14 +368,15 @@ section{padding-block:44px; border-top:1px solid var(--line)}
         </div>
       </article>
 
-      <article class="clip">
-        <div class="screen">
+      <article class="film reveal">
+        <div class="media wide" data-title="Red Bull spec commercial, Red Bull F1">
           <video id="v-redbull" controls preload="metadata" playsinline poster="media/redbull.jpg"><source src="media/redbull.mp4" type="video/mp4"></video>
-          <div class="tc" aria-hidden="true"><i></i>00:47 · 16:9</div>
+          <div class="tag" aria-hidden="true"><i></i>00:47 · 16:9</div>
         </div>
-        <div class="clip-info">
+        <div class="film-info">
           <div>
-            <h3><small>Red Bull · spec commercial</small>Red Bull F1</h3>
+            <div class="label">Red Bull · spec commercial</div>
+            <h3>Red Bull F1</h3>
             <p>A driver cracks a can on the grid, the car turns into a charging bull, and the race ends as the Red Bull logo. I played the driver myself, built from a cast sheet so the face holds across eight scenes.</p>
             <p>Eight Seedance 2.5 scenes, with retakes only for the shots that broke continuity. I isolated the spoken line from the clip audio and set the song so its drop lands on the launch.</p>
             <p class="disclaim">Spec ad. Not made for, affiliated with or endorsed by Red Bull. The concept follows Kaye Creatives' Red Bull spec; the cast, shots, edit and sound are mine.</p>
@@ -267,7 +385,7 @@ section{padding-block:44px; border-top:1px solid var(--line)}
               <a class="btn" href="https://www.instagram.com/reel/DfZq-5YFVUb/" target="_blank" rel="noopener">On Instagram ↗</a>
             </div>
           </div>
-          <dl class="meta">
+          <dl class="spec">
             <dt>Runtime</dt><dd>47.3 s</dd>
             <dt>Master</dt><dd>4096×2304, H.264</dd>
             <dt>Scenes</dt><dd>8 scenes, one consistent cast</dd>
@@ -278,14 +396,15 @@ section{padding-block:44px; border-top:1px solid var(--line)}
         </div>
       </article>
 
-      <article class="clip">
-        <div class="screen">
+      <article class="film reveal">
+        <div class="media wide" data-title="Nike spec commercial, Race Your Younger Self">
           <video id="v-nike" controls preload="metadata" playsinline poster="media/nike.jpg"><source src="media/nike.mp4" type="video/mp4"></video>
-          <div class="tc" aria-hidden="true"><i></i>00:47 · 16:9</div>
+          <div class="tag" aria-hidden="true"><i></i>00:47 · 16:9</div>
         </div>
-        <div class="clip-info">
+        <div class="film-info">
           <div>
-            <h3><small>Nike · spec commercial</small>Race Your Younger Self</h3>
+            <div class="label">Nike · spec commercial</div>
+            <h3>Race Your Younger Self</h3>
             <p>A ten-year-old sprints down a Brooklyn street at dawn. His sixteen-year-old self and today's self fall in beside him, the three run the Brooklyn Bridge together, and on the Hudson he overtakes the man he'll be at 55. The running path glows into the swoosh: "Don't wait for who you'll become."</p>
             <p>I play every age, aged from one approved face so it reads as the same person at 10, 16, today and 55. Eight generations, all usable on the first take, cut into 34 shots with a footfall rhythm across the ages.</p>
             <p class="disclaim">Spec ad. Not made for, affiliated with or endorsed by Nike.</p>
@@ -293,7 +412,7 @@ section{padding-block:44px; border-top:1px solid var(--line)}
               <a class="btn primary" href="https://drive.google.com/file/d/1RRtlyzyJEhIC_XtjgECu4XnBzw4LXnrr/view" target="_blank" rel="noopener">1080p master on Drive ↗</a>
             </div>
           </div>
-          <dl class="meta">
+          <dl class="spec">
             <dt>Runtime</dt><dd>46.6 s</dd>
             <dt>Master</dt><dd>1920×1080, 24 fps</dd>
             <dt>Shots</dt><dd>34 cuts from 8 generations</dd>
@@ -304,82 +423,85 @@ section{padding-block:44px; border-top:1px solid var(--line)}
         </div>
       </article>
 
-      <article class="vpiece solo">
-        <div class="vscreen"><video controls preload="metadata" playsinline poster="media/gulp.jpg"><source src="media/gulp.mp4" type="video/mp4"></video></div>
-        <div>
-          <div class="label">AI spec commercial · 9:16 · 16 s</div>
-          <h4>GULP: Absorbs Everything</h4>
-          <p>A tsunami hits Manhattan and everyone runs, except one dad. He looks back at the wave, smirks, and aims his baby's diaper at it. The water swallows the street; underwater, every bubble spirals into the diaper as it swells. Then the water is simply gone, everyone drops to the asphalt, and the diaper shrinks back to normal.</p>
-          <p>I blocked out the whole scene in Blender first, so the crowd, the wave and the diaper's growth had fixed positions and timing before any video was generated. Then I cut 10 shots with punch-ins, built a score in Runway and timed the sound against Earshot readings: a boom on the hit, a muffled mix underwater, and 0.3 s of dead silence before the gulp.</p>
-          <p class="mono" style="color:var(--muted)">Blender previs → Seedream keyframes → Seedance shots → Topaz/lanczos blend upscale, grade and grain → Runway score + FFmpeg mix at −14 LUFS</p>
-          <p class="disclaim">Spec ad for a fictional brand. GULP is not a real product.</p>
-          <a class="btn" href="https://www.instagram.com/reel/Df72m-QCBsZ/" target="_blank" rel="noopener">Instagram ↗</a>
-          <a class="btn" href="https://www.facebook.com/reel/899552879913404" target="_blank" rel="noopener">Facebook ↗</a>
-        </div>
-      </article>
-
-
-
+      <div class="vgrid">
+        <article class="vcard wide reveal">
+          <div class="media tall" data-title="GULP: Absorbs Everything"><video controls preload="metadata" playsinline poster="media/gulp.jpg"><source src="media/gulp.mp4" type="video/mp4"></video></div>
+          <div class="vcopy">
+            <div class="label">AI spec commercial · 9:16 · 16 s</div>
+            <h4>GULP: Absorbs Everything</h4>
+            <p>A tsunami hits Manhattan and everyone runs, except one dad. He looks back at the wave, smirks, and aims his baby's diaper at it. The water swallows the street; underwater, every bubble spirals into the diaper as it swells. Then the water is simply gone, everyone drops to the asphalt, and the diaper shrinks back to normal.</p>
+            <p>I blocked out the whole scene in Blender first, so the crowd, the wave and the diaper's growth had fixed positions and timing before any video was generated. Then I cut 10 shots with punch-ins, built a score in Runway and timed the sound against Earshot readings: a boom on the hit, a muffled mix underwater, and 0.3 s of dead silence before the gulp.</p>
+            <p class="mono">Blender previs → Seedream keyframes → Seedance shots → Topaz/lanczos blend upscale, grade and grain → Runway score + FFmpeg mix at −14 LUFS</p>
+            <p class="disclaim">Spec ad for a fictional brand. GULP is not a real product.</p>
+            <div class="links">
+              <a class="btn" href="https://www.instagram.com/reel/Df72m-QCBsZ/" target="_blank" rel="noopener">Instagram ↗</a>
+              <a class="btn" href="https://www.facebook.com/reel/899552879913404" target="_blank" rel="noopener">Facebook ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="animation">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
+        <span class="idx">03</span>
         <h2>Animation</h2>
         <p>3D character comedy, anime action and 2D explainers, for brands that want a mascot or a story instead of a person on camera.</p>
       </div>
 
-      <article class="vpiece solo">
-        <div class="vscreen"><video controls preload="metadata" playsinline poster="media/chonk.jpg"><source src="media/chonk.mp4" type="video/mp4"></video></div>
-        <div>
-          <div class="label">3D animated short · 9:16 · 59 s</div>
-          <h4>Chonk vs. the Seagull</h4>
-          <p>An original Pixar-style comedy: a chubby hamster in a red bandana guards his last sunflower seed from a smug seagull across four chained gags, from a bucket trap to an accidental flight over the beach, and wins.</p>
-          <p>Same two characters in every shot: one cast sheet, and each gag generated from the last frame of the one before so the beach, light and props carry through.</p>
-          <p class="mono" style="color:var(--muted)">Cast sheet → 4 chained Seedance 2.0 generations with omni reference → FFmpeg cross-fades, loudness at −14 LUFS, end card</p>
-        </div>
-      </article>
-      <article class="vpiece solo">
-          <div class="vscreen"><video controls preload="metadata" playsinline poster="media/swordfight.jpg"><source src="media/swordfight.mp4" type="video/mp4"></video></div>
-          <div>
-            <div class="label">Action VFX reel · 9:16 · 26 s</div>
-            <h4>Anime sword fight</h4>
-            <p>A real-world anime duel in an open field: flying kicks, a sword clash and blue energy blasts, finished with a DetailX 1080p pass for texture.</p>
-            <p class="mono" style="color:var(--muted)">Shot-by-shot AI rebuild with cast sheets, timed to the song</p>
-            <p class="disclaim">Recreation of FalcoPunch's anime-fight reel. The cast, AI shots and finish are mine.</p>
-            <a class="btn" href="https://www.facebook.com/reel/1123323307101646" target="_blank" rel="noopener">Facebook ↗</a>
+      <div class="vgrid">
+        <article class="vcard reveal">
+          <div class="media tall" data-title="Chonk vs. the Seagull"><video controls preload="metadata" playsinline poster="media/chonk.jpg"><source src="media/chonk.mp4" type="video/mp4"></video></div>
+          <div class="vcopy">
+            <div class="label">3D animated short · 9:16 · 59 s</div>
+            <h4>Chonk vs. the Seagull</h4>
+            <p>An original Pixar-style comedy: a chubby hamster in a red bandana guards his last sunflower seed from a smug seagull across four chained gags, from a bucket trap to an accidental flight over the beach, and wins.</p>
+            <p>Same two characters in every shot: one cast sheet, and each gag generated from the last frame of the one before so the beach, light and props carry through.</p>
+            <p class="mono">Cast sheet → 4 chained Seedance 2.0 generations with omni reference → FFmpeg cross-fades, loudness at −14 LUFS, end card</p>
           </div>
         </article>
 
+        <article class="vcard reveal">
+          <div class="media tall" data-title="Anime sword fight"><video controls preload="metadata" playsinline poster="media/swordfight.jpg"><source src="media/swordfight.mp4" type="video/mp4"></video></div>
+          <div class="vcopy">
+            <div class="label">Action VFX reel · 9:16 · 26 s</div>
+            <h4>Anime sword fight</h4>
+            <p>A real-world anime duel in an open field: flying kicks, a sword clash and blue energy blasts, finished with a DetailX 1080p pass for texture.</p>
+            <p class="mono">Shot-by-shot AI rebuild with cast sheets, timed to the song</p>
+            <p class="disclaim">Recreation of FalcoPunch's anime-fight reel. The cast, AI shots and finish are mine.</p>
+            <div class="links">
+              <a class="btn" href="https://www.facebook.com/reel/1123323307101646" target="_blank" rel="noopener">Facebook ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
       <div class="series">
-        <div class="series-head">
+        <div class="series-head reveal">
           <div class="label">Animated explainer series · 9:16 · 25–35 s</div>
           <h3>Explaining The Life</h3>
           <p>Body-science explainers I write and animate for <a href="https://www.instagram.com/explaining_thelife/" target="_blank" rel="noopener">@explaining_thelife</a>. Each one opens with a test you can try on yourself, then cuts inside the body with 2D characters and word-by-word captions.</p>
         </div>
-        <div class="reels four">
+        <div class="reels four reveal">
           <div class="reel">
-            <div class="vscreen"><video controls preload="none" playsinline poster="media/tongue.jpg"><source src="media/tongue.mp4" type="video/mp4"></video></div>
-            <div class="views">24.2K<em>views</em></div>
+            <div class="media tall sm" data-title="tongue roll explainer"><video controls preload="none" playsinline poster="media/tongue.jpg"><source src="media/tongue.mp4" type="video/mp4"></video><div class="count">24.2K<em>views</em></div></div>
             <p>"Can you roll your tongue?" It's not only your genes.</p>
             <a href="https://www.instagram.com/reel/DfEXk7UgHWt/" target="_blank" rel="noopener">Instagram ↗</a>
           </div>
           <div class="reel">
-            <div class="vscreen"><video controls preload="none" playsinline poster="media/earlobe.jpg"><source src="media/earlobe.mp4" type="video/mp4"></video></div>
-            <div class="views">3.3K<em>views</em></div>
+            <div class="media tall sm" data-title="earlobe explainer"><video controls preload="none" playsinline poster="media/earlobe.jpg"><source src="media/earlobe.mp4" type="video/mp4"></video><div class="count">3.3K<em>views</em></div></div>
             <p>Is your earlobe free or attached? What school got wrong.</p>
             <a href="https://www.instagram.com/reel/DfR1pkDDCvS/" target="_blank" rel="noopener">Instagram ↗</a>
           </div>
           <div class="reel">
-            <div class="vscreen"><video controls preload="none" playsinline poster="media/sneeze.jpg"><source src="media/sneeze.mp4" type="video/mp4"></video></div>
-            <div class="views">2.3K<em>views</em></div>
+            <div class="media tall sm" data-title="sneeze explainer"><video controls preload="none" playsinline poster="media/sneeze.jpg"><source src="media/sneeze.mp4" type="video/mp4"></video><div class="count">2.3K<em>views</em></div></div>
             <p>Why you should never hold in a sneeze, shown in cutaway.</p>
             <a href="https://www.instagram.com/reel/DeoC4vQlB02/" target="_blank" rel="noopener">Instagram ↗</a>
           </div>
           <div class="reel">
-            <div class="vscreen"><video controls preload="none" playsinline poster="media/tattoo.jpg"><source src="media/tattoo.mp4" type="video/mp4"></video></div>
-            <div class="views">2.0K<em>views</em></div>
+            <div class="media tall sm" data-title="tattoo ink explainer"><video controls preload="none" playsinline poster="media/tattoo.jpg"><source src="media/tattoo.mp4" type="video/mp4"></video><div class="count">2.0K<em>views</em></div></div>
             <p>Where tattoo ink goes: immune cells that hold it for life.</p>
             <a href="https://www.instagram.com/reel/De2NYzfDeCc/" target="_blank" rel="noopener">Instagram ↗</a>
           </div>
@@ -390,105 +512,104 @@ section{padding-block:44px; border-top:1px solid var(--line)}
 
   <section id="reels">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
+        <span class="idx">04</span>
         <h2>Viral AI reels</h2>
         <p>First-person stories on @skyrunnerpov: a calm moment, something goes wrong, an escape. Each one is built to hold attention for all 15 seconds.</p>
       </div>
-      <div class="reels">
+      <div class="reels reveal">
         <div class="reel">
-          <div class="vscreen"><video controls preload="none" playsinline poster="media/miami-slide.jpg"><source src="media/miami-slide.mp4" type="video/mp4"></video></div>
-          <div class="views">8.5M<em>views</em></div>
+          <div class="media tall sm" data-title="Miami glass slide reel"><video controls preload="none" playsinline poster="media/miami-slide.jpg"><source src="media/miami-slide.mp4" type="video/mp4"></video><div class="count">8.5M<em>views</em></div></div>
           <p>A glass water slide off a balcony 1,000 ft above Miami Beach, straight into the ocean.</p>
           <a href="https://www.instagram.com/reel/DgDIk4kkpyE/" target="_blank" rel="noopener">Instagram ↗</a>
         </div>
         <div class="reel">
-          <div class="vscreen"><video controls preload="none" playsinline poster="media/goldcoast.jpg"><source src="media/goldcoast.mp4" type="video/mp4"></video></div>
-          <div class="views">5.8M<em>views</em></div>
+          <div class="media tall sm" data-title="Gold Coast jetpack reel"><video controls preload="none" playsinline poster="media/goldcoast.jpg"><source src="media/goldcoast.mp4" type="video/mp4"></video><div class="count">5.8M<em>views</em></div></div>
           <p>A tsunami hits the Gold Coast, so I jetpack over the wave from a Surfers Paradise rooftop.</p>
           <a href="https://www.instagram.com/reel/DfxlE_GE5GZ/" target="_blank" rel="noopener">Instagram ↗</a>
         </div>
         <div class="reel">
-          <div class="vscreen"><video controls preload="none" playsinline poster="media/tsunami.jpg"><source src="media/tsunami.mp4" type="video/mp4"></video></div>
-          <div class="views">5.8M<em>views</em></div>
+          <div class="media tall sm" data-title="rooftop tsunami reel"><video controls preload="none" playsinline poster="media/tsunami.jpg"><source src="media/tsunami.mp4" type="video/mp4"></video><div class="count">5.8M<em>views</em></div></div>
           <p>A tsunami hits while you sip iced tea on the roof.</p>
           <a href="https://www.instagram.com/reel/Detmsl2xWQ1/" target="_blank" rel="noopener">Instagram ↗</a>
         </div>
         <div class="reel">
-          <div class="vscreen"><video controls preload="none" playsinline poster="media/lagoon-slide.jpg"><source src="media/lagoon-slide.mp4" type="video/mp4"></video></div>
-          <div class="views">4.1M<em>views</em></div>
+          <div class="media tall sm" data-title="cliff lagoon slide reel"><video controls preload="none" playsinline poster="media/lagoon-slide.jpg"><source src="media/lagoon-slide.mp4" type="video/mp4"></video><div class="count">4.1M<em>views</em></div></div>
           <p>"Go on, you first." 3,000 feet of glass slide down a cliff, through the clouds.</p>
           <a href="https://www.instagram.com/reel/Df5QJ_8DXqK/" target="_blank" rel="noopener">Instagram ↗</a>
         </div>
         <div class="reel">
-          <div class="vscreen"><video controls preload="none" playsinline poster="media/slide.jpg"><source src="media/slide.mp4" type="video/mp4"></video></div>
-          <div class="views">3.5M<em>views</em></div>
+          <div class="media tall sm" data-title="cracking slide reel"><video controls preload="none" playsinline poster="media/slide.jpg"><source src="media/slide.mp4" type="video/mp4"></video><div class="count">3.5M<em>views</em></div></div>
           <p>"Whatever happens, don't stop." Then the slide cracks.</p>
           <a href="https://www.instagram.com/reel/De3mrqiiKAj/" target="_blank" rel="noopener">Instagram ↗</a>
         </div>
         <div class="reel">
-          <div class="vscreen"><video controls preload="none" playsinline poster="media/jetpack-nyc.jpg"><source src="media/jetpack-nyc.mp4" type="video/mp4"></video></div>
-          <div class="views">3.1M<em>views</em></div>
+          <div class="media tall sm" data-title="New York jetpack reel"><video controls preload="none" playsinline poster="media/jetpack-nyc.jpg"><source src="media/jetpack-nyc.mp4" type="video/mp4"></video><div class="count">3.1M<em>views</em></div></div>
           <p>A tsunami hits New York mid-coffee, so I grab the jetpack.</p>
           <a href="https://www.instagram.com/reel/DfaURFFjXzM/" target="_blank" rel="noopener">Instagram ↗</a>
         </div>
       </div>
-      <p class="mono asof" style="color:var(--muted)">Instagram play counts as of 4 Dec 2026. 13 SkyRunner reels have passed 1M views.</p>
+      <p class="mono asof">Instagram play counts as of 4 Dec 2026. 13 SkyRunner reels have passed 1M views.</p>
     </div>
   </section>
 
   <section id="pages">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
+        <span class="idx">05</span>
         <h2>My pages</h2>
         <p>Channels I create for and run day to day.</p>
       </div>
       <div class="pages">
-        <article class="page">
+        <article class="page reveal">
           <div class="label">AI POV stories</div>
           <a class="handle" href="https://www.instagram.com/skyrunnerpov/" target="_blank" rel="noopener">@skyrunnerpov ↗</a>
           <p>First-person AI videos of rooftop runs, water slides and disasters, posted to Instagram and Facebook.</p>
           <div class="stats"><span><b>54K</b> followers</span><span><b>53M+</b> views on reels</span><span><b>13</b> reels over 1M</span></div>
-          <p class="mono" style="color:var(--muted)">Also posted daily to <a href="https://www.facebook.com/1312691051938543" target="_blank" rel="noopener">Facebook</a>, <a href="https://www.tiktok.com/@skyrunner516" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.youtube.com/@skyrunnerpov/shorts" target="_blank" rel="noopener">YouTube Shorts</a></p>
+          <p class="mono">Also posted daily to <a href="https://www.facebook.com/1312691051938543" target="_blank" rel="noopener">Facebook</a>, <a href="https://www.tiktok.com/@skyrunner516" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.youtube.com/@skyrunnerpov/shorts" target="_blank" rel="noopener">YouTube Shorts</a></p>
         </article>
-        <article class="page">
+        <article class="page reveal">
           <div class="label">Biology explainers</div>
           <a class="handle" href="https://www.instagram.com/explaining_thelife/" target="_blank" rel="noopener">@explaining_thelife ↗</a>
           <p>Short explainers about the human body, made as hand-painted 2D and animated characters.</p>
           <div class="stats"><span><b>137</b> posts</span><span><b>707</b> followers</span><span><b>24.2K</b> top original reel</span></div>
-          <a class="mono" href="#ads" style="color:var(--muted)">Four of its reels are shown under Ads ↑</a>
+          <p class="mono"><a href="#animation">Four of its reels are shown under Animation ↑</a></p>
         </article>
       </div>
     </div>
   </section>
 
   <section id="process">
-    <div class="wrap split">
-      <div>
-        <div class="sec-head"><h2>How an ad gets made</h2></div>
-        <ol class="steps">
-          <li><div><b>Script and shot list.</b> One idea, written as timed shots with lens, action and sound.</div></li>
-          <li><div><b>Reference sheets.</b> Cast, wardrobe, props and locations as image sheets so faces and products stay the same in every shot.</div></li>
-          <li><div><b>Keyframes.</b> First and last frames for the hard shots, checked before any video credits are spent.</div></li>
-          <li><div><b>Drafts at 480p.</b> Cheap passes to lock motion and timing, then retakes only for the shots that broke.</div></li>
-          <li><div><b>Edit to the music.</b> Cuts placed on the beat, voice and stems mixed, colour matched across shots.</div></li>
-          <li><div><b>4K finish.</b> Topaz upscale and a clean master, delivered in 16:9, 9:16 or both.</div></li>
-        </ol>
-      </div>
-      <div class="tools">
-        <div class="sec-head"><h2>Toolkit</h2></div>
-        <div><div class="label">Video</div><div class="chips"><span>Seedance 2.5</span><span>Kling 4.0</span><span>Wan 3.0</span><span>MiniMax Hailuo</span><span>Veo</span><span>Runway Aleph</span></div></div>
-        <div><div class="label">Images</div><div class="chips"><span>Nano Banana</span><span>GPT Image</span><span>Gemini</span></div></div>
-        <div><div class="label">Voice and sound</div><div class="chips"><span>ElevenLabs</span><span>Voice cloning</span><span>Demucs stem separation</span></div></div>
-        <div><div class="label">Edit and finish</div><div class="chips"><span>FFmpeg + Python</span><span>Topaz upscale</span><span>Blender previz</span></div></div>
-        <div><div class="label">Formats</div><div class="chips"><span>Brand commercials</span><span>Product films</span><span>POV stories</span><span>AI UGC ads</span><span>Drama ads</span><span>3D animation</span><span>Character reels</span><span>Explainers</span></div></div>
+    <div class="wrap">
+      <div class="idx reveal" style="margin-bottom:clamp(28px, 4vw, 48px)">06</div>
+      <div class="split">
+        <div class="reveal">
+          <div class="sec-head sm"><h2>How an ad gets made</h2></div>
+          <ol class="steps">
+            <li><div><b>Script and shot list.</b> One idea, written as timed shots with lens, action and sound.</div></li>
+            <li><div><b>Reference sheets.</b> Cast, wardrobe, props and locations as image sheets so faces and products stay the same in every shot.</div></li>
+            <li><div><b>Keyframes.</b> First and last frames for the hard shots, checked before any video credits are spent.</div></li>
+            <li><div><b>Drafts at 480p.</b> Cheap passes to lock motion and timing, then retakes only for the shots that broke.</div></li>
+            <li><div><b>Edit to the music.</b> Cuts placed on the beat, voice and stems mixed, colour matched across shots.</div></li>
+            <li><div><b>4K finish.</b> Topaz upscale and a clean master, delivered in 16:9, 9:16 or both.</div></li>
+          </ol>
+        </div>
+        <div class="tools reveal">
+          <div class="sec-head sm"><h2>Toolkit</h2></div>
+          <div><div class="label">Video</div><div class="chips"><span>Seedance 2.5</span><span>Kling 4.0</span><span>Wan 3.0</span><span>MiniMax Hailuo</span><span>Veo</span><span>Runway Aleph</span></div></div>
+          <div><div class="label">Images</div><div class="chips"><span>Nano Banana</span><span>GPT Image</span><span>Gemini</span></div></div>
+          <div><div class="label">Voice and sound</div><div class="chips"><span>ElevenLabs</span><span>Voice cloning</span><span>Demucs stem separation</span></div></div>
+          <div><div class="label">Edit and finish</div><div class="chips"><span>FFmpeg + Python</span><span>Topaz upscale</span><span>Blender previz</span></div></div>
+          <div><div class="label">Formats</div><div class="chips"><span>Brand commercials</span><span>Product films</span><span>POV stories</span><span>AI UGC ads</span><span>Drama ads</span><span>3D animation</span><span>Character reels</span><span>Explainers</span></div></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="label" style="margin-bottom:12px">Open to full-time AI video roles</div>
-      <h2>Let's make the next one.</h2>
+    <div class="wrap reveal">
+      <div class="label">Open to full-time AI video roles</div>
+      <h2>Let's make the <span>next one.</span></h2>
       <div class="mail">
         <code id="email">agrawalvasuforc@gmail.com</code>
         <button class="btn primary" id="copy" type="button">Copy email</button>
@@ -496,7 +617,7 @@ section{padding-block:44px; border-top:1px solid var(--line)}
         <a class="btn" href="https://x.com/Agrvasu2909" target="_blank" rel="noopener">X ↗</a>
         <a class="btn" href="https://www.instagram.com/skyrunnerpov/" target="_blank" rel="noopener">Instagram ↗</a>
       </div>
-      <p class="mono" style="color:var(--muted); margin-top:16px">Full-time, part-time or freelance · remote · paid test edits welcome</p>
+      <p class="mono">Full-time, part-time or freelance · remote · paid test edits welcome</p>
     </div>
   </section>
 </main>
@@ -508,20 +629,72 @@ section{padding-block:44px; border-top:1px solid var(--line)}
 
 <script>
 (function(){
-  // Only one video plays at a time.
-  var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
-  vids.forEach(function(v){
-    v.addEventListener('play', function(){
-      vids.forEach(function(o){ if(o!==v && !o.paused){ o.pause(); } });
+  var d = document;
+  d.documentElement.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var each = function(sel, fn){ Array.prototype.forEach.call(d.querySelectorAll(sel), fn); };
+  var safePlay = function(v){ var p = v.play(); if (p && p.catch) { p.catch(function(){}); } };
+
+  // Players: poster + play button, native controls once started. Only one plays with sound at a time.
+  var players = [];
+  each('.media:not(.ambient)', function(m){
+    var v = m.querySelector('video'); if (!v) return;
+    players.push(m);
+    v.removeAttribute('controls');
+    var b = d.createElement('button');
+    b.type = 'button'; b.className = 'play';
+    b.setAttribute('aria-label', 'Play ' + (m.getAttribute('data-title') || 'video'));
+    b.innerHTML = '<i aria-hidden="true"></i>';
+    m.appendChild(b);
+    var previewing = false;
+    b.addEventListener('click', function(){
+      previewing = false; m.classList.remove('is-preview');
+      players.forEach(function(o){ if (o !== m) { var ov = o.querySelector('video'); if (!ov.paused) ov.pause(); } });
+      m.classList.add('is-active');
+      v.muted = false; v.controls = true;
+      try { v.currentTime = 0; } catch(e){}
+      safePlay(v);
     });
+    if (canHover && !reduce && m.classList.contains('tall')) {
+      m.addEventListener('mouseenter', function(){
+        if (m.classList.contains('is-active')) return;
+        var busy = players.some(function(o){ return o.classList.contains('is-active') && !o.querySelector('video').paused; });
+        if (busy) return;
+        previewing = true; m.classList.add('is-preview'); v.muted = true; safePlay(v);
+      });
+      m.addEventListener('mouseleave', function(){
+        if (!previewing) return;
+        previewing = false; m.classList.remove('is-preview'); v.pause(); v.load();
+      });
+    }
   });
-  var btn = document.getElementById('copy');
-  var em = document.getElementById('email');
+
+  // Hero loops: silent, only while on screen, never with reduced motion.
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { safePlay(e.target); } else { e.target.pause(); } });
+    }, {threshold: .15});
+    each('video[data-ambient]', function(v){ v.muted = true; io.observe(v); });
+  }
+
+  // Reveal on scroll.
+  if (reduce || !('IntersectionObserver' in window)) {
+    each('.reveal', function(e){ e.classList.add('in'); });
+  } else {
+    var ro = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -6% 0px', threshold: .04});
+    each('.reveal', function(e){ ro.observe(e); });
+  }
+
+  var btn = d.getElementById('copy');
+  var em = d.getElementById('email');
   btn.addEventListener('click', function(){
     var text = em.textContent.trim();
     var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy email'; }, 1800); };
     var fallback = function(){
-      var r = document.createRange(); r.selectNodeContents(em);
+      var r = d.createRange(); r.selectNodeContents(em);
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
       btn.textContent = 'Selected, press Ctrl+C';
     };
