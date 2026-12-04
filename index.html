@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#c6ff3d">
 <meta name="description" content="Vasu Agrawal: AI commercials, viral POV reels and animated explainers. PUMA, Red Bull and Nike spec ads, 53M+ views on @skyrunnerpov.">
 <meta property="og:title" content="Vasu Agrawal: AI ads and reels">
 <meta property="og:description" content="AI video editor: AI UGC, drama and spec ads (Red Bull, PUMA, Nike), 3D animation, and viral AI POV reels with 53M+ views (8.5M top).">
@@ -14,14 +14,14 @@
 <title>Vasu Agrawal · AI ads and reels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <script>document.documentElement.className+=" js";</script>
 <style>
 /* A dark screening room: big media, quiet type, one warm accent. Serif italics for numbers and emphasis. */
 :root{
   --bg:#09090b; --s1:#111114; --s2:#18181c;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
-  --fg:#f5f3ee; --muted:#a3a3ab; --dim:#74747d; --accent:#ff5a3c; --ok:#4ade80;
+  --fg:#f5f3ee; --muted:#a3a3ab; --dim:#74747d; --accent:#c6ff3d; --ink:#0a0a0b; --cream:#f1efe6; --violet:#5b2bff; --display:"Anton", "Arial Narrow", Impact, sans-serif; --ok:#4ade80;
   --sans:"Geist", "Helvetica Neue", Arial, sans-serif;
   --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
   --mono:"Geist Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -51,7 +51,7 @@ a:focus-visible, button:focus-visible, video:focus-visible{outline:2px solid var
   background:rgba(17,17,20,.66); -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
   border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .who{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15.5px; letter-spacing:-.01em; text-decoration:none; white-space:nowrap}
-.dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,90,60,.18); flex:none}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(198,255,61,.18); flex:none}
 .nav{display:flex; align-items:center; gap:4px}
 .nav a{font-size:14px; color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:999px; transition:color .2s, background .2s}
 .nav a:hover{color:var(--fg); background:rgba(255,255,255,.06)}
@@ -70,7 +70,7 @@ a:focus-visible, button:focus-visible, video:focus-visible{outline:2px solid var
 /* hero */
 .hero{position:relative; padding-top:clamp(120px, 15vw, 170px); padding-bottom:clamp(48px, 7vw, 88px)}
 .hero::before{content:""; position:absolute; z-index:-1; inset:-10% -20% auto auto; width:min(900px, 90vw); aspect-ratio:1; pointer-events:none;
-  background:radial-gradient(closest-side, rgba(255,90,60,.17), rgba(255,90,60,.05) 55%, transparent)}
+  background:radial-gradient(closest-side, rgba(198,255,61,.17), rgba(198,255,61,.05) 55%, transparent)}
 .hero-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(28px, 5vw, 72px); align-items:center}
 .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:7px 14px 7px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.03); margin-bottom:28px}
 .eyebrow i{width:7px; height:7px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(74,222,128,.16); flex:none}
@@ -239,7 +239,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 /* contact */
 .contact{text-align:center; position:relative; padding-bottom:clamp(64px, 8vw, 110px)}
 .contact::before{content:""; position:absolute; z-index:-1; left:50%; bottom:-10%; width:min(1000px, 120vw); aspect-ratio:2/1; transform:translateX(-50%); pointer-events:none;
-  background:radial-gradient(closest-side, rgba(255,90,60,.16), transparent)}
+  background:radial-gradient(closest-side, rgba(198,255,61,.16), transparent)}
 .contact h2{margin:22px auto 40px; font-weight:500; font-size:clamp(54px, 10.5vw, 164px); line-height:.9; letter-spacing:-.055em; text-wrap:balance}
 .contact h2 span{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.025em; color:var(--accent)}
 .mail{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center}
@@ -316,6 +316,64 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 .nav a{font-size:12px; letter-spacing:.08em; text-transform:uppercase}
 [id]{scroll-margin-top:88px}
 
+/* ---- funky restyle: lime, cream and black blocks, heavy condensed display, mascot ---- */
+.light{--bg:var(--cream); --s1:#ffffff; --fg:#0a0a0b; --muted:#45454c; --dim:#6f6f78; --line:rgba(0,0,0,.12); --line2:rgba(0,0,0,.28); --accent:var(--violet); background:var(--bg); color:var(--fg)}
+.pop{--bg:#c6ff3d; --s1:#d4ff6a; --fg:#0a0a0b; --muted:#28300d; --dim:#44501a; --line:rgba(0,0,0,.16); --line2:rgba(0,0,0,.32); --accent:#0a0a0b; background:var(--bg); color:var(--fg)}
+.light .btn, .pop .btn{background:rgba(0,0,0,.04)}
+.light .btn:hover, .pop .btn:hover{border-color:#0a0a0b; background:rgba(0,0,0,.09)}
+.btn.primary, .light .btn.primary, .pop .btn.primary{background:var(--fg); border-color:var(--fg); color:var(--bg)}
+.btn.primary:hover, .light .btn.primary:hover, .pop .btn.primary:hover{background:var(--fg); filter:brightness(1.15)}
+.light .vcard, .light .page{background:#fff}
+.light .chips span, .pop .chips span{background:rgba(0,0,0,.04)}
+.pop .mail code{background:rgba(0,0,0,.06)}
+.contact.pop::before{display:none}
+.hero::before{display:none}
+section.light, section.pop{border-radius:clamp(24px, 4vw, 56px); margin-inline:10px}
+.js .loader{background:#c6ff3d; color:#0a0a0b}
+.loader span{color:#28300d}
+.sec-head h2, .contact h2{font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:0; line-height:.92}
+.sec-head h2{font-size:clamp(48px, 7.4vw, 112px)}
+.sec-head.sm h2{font-size:clamp(34px, 4.2vw, 60px); letter-spacing:0}
+.contact h2{font-size:clamp(64px, 13vw, 210px); line-height:.86}
+.contact h2 span{font-family:var(--serif); text-transform:none}
+.row .t{font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:0; font-size:clamp(34px, 6vw, 96px); line-height:.95}
+@media (hover:hover){ .row:hover .t{color:var(--accent)} }
+.slate b{color:var(--accent)}
+
+.stage.pop{background:#c6ff3d; color:#0a0a0b}
+.stage.pop h1{max-width:7ch; font-size:clamp(54px, 8.2vw, 140px)}
+@media (max-width:760px){ .stage.pop h1{max-width:none} }
+.stage.pop h1 span{color:#0a0a0b}
+.stage.pop .eyebrow{background:rgba(0,0,0,.07); border-color:rgba(0,0,0,.18); -webkit-backdrop-filter:none; backdrop-filter:none}
+.stage.pop .eyebrow .label{color:#0a0a0b}
+.stage.pop .eyebrow i{background:#0a0a0b; box-shadow:0 0 0 4px rgba(0,0,0,.14)}
+.stage.pop .stage-count{color:rgba(0,0,0,.6)}
+.stage.pop .stage-count b{color:#0a0a0b}
+.stage.pop .stage-cap{top:132px; bottom:auto}
+.stage.pop .stage-cap .label{color:#28300d}
+.stage.pop .stage-bar{background:rgba(0,0,0,.2)}
+.stage.pop .stage-bar i{background:#0a0a0b}
+.wordmark{position:absolute; left:-1vw; bottom:-7vw; font-family:var(--display); font-size:34vw; line-height:.8; letter-spacing:-.01em; color:transparent; -webkit-text-stroke:2px rgba(10,10,11,.16); pointer-events:none; user-select:none; white-space:nowrap}
+.mascot{position:absolute; right:clamp(16px, 7vw, 130px); bottom:18px; width:min(38vw, 520px, 62svh); display:grid; justify-items:center}
+.m-top{position:relative; width:100%; animation:bob 3.6s ease-in-out infinite}
+.m-head{position:relative; width:100%; aspect-ratio:16/10; border:clamp(8px, 1vw, 14px) solid #0a0a0b; border-radius:clamp(20px, 3vw, 44px); overflow:hidden; background:#000; box-shadow:10px 12px 0 #0a0a0b}
+.m-ant{position:absolute; bottom:calc(100% - 4px); width:6px; height:54px; background:#0a0a0b; transform-origin:bottom center}
+.m-ant::before{content:""; position:absolute; top:-14px; left:-7px; width:20px; height:20px; border-radius:50%; background:#0a0a0b}
+.m-ant.l{left:36%; transform:rotate(-20deg)}
+.m-ant.r{left:62%; transform:rotate(18deg)}
+.m-body{display:block; width:52%; margin-top:-2px; overflow:visible}
+.m-wave{transform-origin:92px 52px; animation:wave 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes wave{50%{transform:rotate(14deg)}}
+@media (max-width:760px){
+  .mascot{left:14vw; right:14vw; width:auto; bottom:auto; top:212px}
+  .stage.pop .stage-cap{display:none}
+  .m-ant{height:36px}
+  .wordmark{font-size:48vw; bottom:auto; top:38%}
+}
+[data-lit] .w{opacity:.2; transition:opacity .35s}
+[data-lit] .w.on{opacity:1}
+
 /* motion */
 .js .reveal{opacity:0; transform:translateY(30px); transition:opacity 1s var(--ease), transform 1s var(--ease)}
 .js .reveal.in{opacity:1; transform:none}
@@ -337,12 +395,29 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 
 <main id="top">
   <div class="stage-wrap">
-    <div class="stage" id="stage">
-      <video data-ambient data-stage muted playsinline preload="metadata" poster="media/stage-puma.jpg"><source src="media/stage-puma.mp4" type="video/mp4"></video>
-      <div class="stage-shade" aria-hidden="true"></div>
+    <div class="stage pop" id="stage">
+      <div class="wordmark" aria-hidden="true">VASU</div>
       <div class="stage-top">
         <div class="eyebrow"><i aria-hidden="true"></i><div class="label">AI video creator and editor · Noida, India · IST (GMT+5:30)</div></div>
         <span class="stage-count" aria-hidden="true"><b id="stage-n">01</b> / 03</span>
+      </div>
+      <div class="mascot" aria-hidden="true">
+        <div class="m-top">
+          <i class="m-ant l"></i><i class="m-ant r"></i>
+          <div class="m-head"><video data-ambient data-stage muted playsinline preload="metadata" poster="media/stage-puma.jpg"><source src="media/stage-puma.mp4" type="video/mp4"></video></div>
+        </div>
+        <svg class="m-body" viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+          <rect x="132" y="0" width="36" height="24" fill="#0a0a0b"/>
+          <path class="m-wave" d="M92 52 Q46 30 40 -4" fill="none" stroke="#0a0a0b" stroke-width="26" stroke-linecap="round"/>
+          <path d="M208 52 Q250 86 246 132" fill="none" stroke="#0a0a0b" stroke-width="26" stroke-linecap="round"/>
+          <rect x="84" y="14" width="132" height="118" rx="30" fill="#0a0a0b"/>
+          <path d="M136 48 L176 72 L136 96 Z" fill="#c6ff3d"/>
+          <path d="M90 118 H210 V168 Q210 178 200 178 H160 L150 150 L140 178 H100 Q90 178 90 168 Z" fill="#f1efe6" stroke="#0a0a0b" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="108" y="178" width="22" height="42" fill="#0a0a0b"/>
+          <rect x="170" y="178" width="22" height="42" fill="#0a0a0b"/>
+          <rect x="84" y="214" width="62" height="30" rx="15" fill="#f1efe6" stroke="#0a0a0b" stroke-width="6"/>
+          <rect x="160" y="214" width="62" height="30" rx="15" fill="#f1efe6" stroke="#0a0a0b" stroke-width="6"/>
+        </svg>
       </div>
       <div class="stage-copy">
         <h1>Ads that look shot. <span>Aren't.</span></h1>
@@ -361,7 +436,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
 
   <div class="wrap hero">
     <div class="intro reveal">
-      <p class="lede">I write, generate, edit and finish AI commercials end to end: reference sheets, keyframes, Seedance and Kling shots, voice, music and a 4K master. The same storytelling runs my POV page, where one reel passed 8.5 million views and 13 passed a million.</p>
+      <p class="lede" data-lit>I write, generate, edit and finish AI commercials end to end: reference sheets, keyframes, Seedance and Kling shots, voice, music and a 4K master. The same storytelling runs my POV page, where one reel passed 8.5 million views and 13 passed a million.</p>
       <span class="mono avail">Open to full-time, part-time and freelance · happy to do a test edit</span>
     </div>
     <div class="slate" role="list">
@@ -438,7 +513,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="ads">
+  <section id="ads" class="light">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="idx">02</span>
@@ -633,7 +708,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="reels">
+  <section id="reels" class="pop">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="idx">04</span>
@@ -702,7 +777,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="process">
+  <section id="process" class="light">
     <div class="wrap">
       <div class="idx reveal" style="margin-bottom:clamp(28px, 4vw, 48px)">06</div>
       <div class="split">
@@ -729,7 +804,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <section id="contact" class="contact pop">
     <div class="wrap reveal">
       <div class="label">Open to full-time AI video roles</div>
       <h2>Let's make the <span>next one.</span></h2>
@@ -804,7 +879,7 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
       ['media/hero-ugc', 'DAYBRK: Unbothered', 'AI UGC ad'],
       ['media/hero-pov', 'Viral AI reels', '8.5M views'],
       ['media/hero-anim', 'Chonk vs. the Seagull', '3D animated short']];
-    var set = (window.matchMedia && matchMedia('(max-width: 760px)').matches) ? tallSet : wideSet;
+    var set = wideSet;
     var si = 0, nEl = d.getElementById('stage-n'), tEl = d.getElementById('stage-title'), lEl = d.getElementById('stage-label'), pEl = d.getElementById('stage-prog');
     var show = function(i, play){
       si = i; var c = set[i];
@@ -816,6 +891,22 @@ section{padding-block:clamp(72px, 10vw, 136px); scroll-margin-top:72px}
     st.addEventListener('ended', function(){ show((si + 1) % set.length, true); });
     st.addEventListener('timeupdate', function(){ if (st.duration) pEl.style.width = (st.currentTime / st.duration * 100) + '%'; });
   }
+
+  // Scroll-lit intro: words light up as the paragraph moves up the screen.
+  each('[data-lit]', function(el){
+    if (reduce) return;
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach(function(w, i){ var sp = d.createElement('span'); sp.className = 'w'; sp.textContent = w; el.appendChild(sp); if (i < words.length - 1) el.appendChild(d.createTextNode(' ')); });
+    var spans = el.querySelectorAll('.w');
+    var lit = function(){
+      var r = el.getBoundingClientRect(), vh = window.innerHeight;
+      var k = (vh * .92 - r.top) / (vh * .5 + r.height);
+      k = Math.max(0, Math.min(1, k)); var n = Math.round(k * spans.length);
+      for (var i = 0; i < spans.length; i++) spans[i].classList.toggle('on', i < n);
+    };
+    window.addEventListener('scroll', lit, {passive: true}); window.addEventListener('resize', lit); lit();
+  });
 
   // Loader counter.
   var ln = d.getElementById('load-n');
